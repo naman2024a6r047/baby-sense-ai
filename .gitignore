@@ -1,0 +1,23 @@
+# Python environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node dependencies (frontend/dist is kept small <300KB for no-Node local runs; Dockerfile also rebuilds it)
+frontend/node_modules/
+
+# Large local training caches & unused AST artifacts (GitHub / HF Spaces only need wav2vec2 ONNX)
+artifacts/hf_models/
+artifacts/onnx/backbone_ast.onnx
+artifacts/onnx/feature_extractor_ast/
+
+# Raw unverified upload buckets (cleaned WAV corpus is kept for demo clips & retraining)
+donateacry-corpus-master/donateacry-android-upload-bucket/
+donateacry-corpus-master/donateacry-ios-upload-bucket/
+
+# Archives & OS files
+*.zip
+.DS_Store
+Thumbs.db

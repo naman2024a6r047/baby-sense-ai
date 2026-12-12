@@ -1,0 +1,7956 @@
+{
+  "results": [
+    {
+      "task": "binary",
+      "model": "logreg",
+      "use_aug": true,
+      "tuned_threshold": 0.45,
+      "fold_macro_f1_mean": 0.5005,
+      "fold_macro_f1_std": 0.0512,
+      "overall": {
+        "macro_f1": 0.5114,
+        "weighted_f1": 0.719,
+        "balanced_accuracy": 0.5139,
+        "accuracy": 0.7068,
+        "macro_pr_auc": 0.8186,
+        "macro_roc_auc": 0.4718,
+        "per_class_pr_auc": {
+          "other": 0.1698,
+          "hungry": 0.8186
+        },
+        "per_class": {
+          "other": {
+            "precision": 0.1828,
+            "recall": 0.2267,
+            "f1": 0.2024,
+            "support": 75
+          },
+          "hungry": {
+            "precision": 0.8407,
+            "recall": 0.801,
+            "f1": 0.8204,
+            "support": 382
+          }
+        },
+        "confusion_matrix": [
+          [
+            17,
+            58
+          ],
+          [
+            76,
+            306
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.4686,
+            "balanced_accuracy": 0.4673,
+            "accuracy": 0.7091
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.5594,
+            "balanced_accuracy": 0.5585,
+            "accuracy": 0.7033
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.7044,
+            "mean_confidence": 0.8108
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.7206,
+            "mean_confidence": 0.8162
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.9475,
+          "abstained_count": 24,
+          "accepted_accuracy": 0.6928,
+          "accepted_macro_f1": 0.5067
+        }
+      },
+      "feature_set": "classical"
+    },
+    {
+      "task": "binary",
+      "model": "logreg",
+      "use_aug": false,
+      "tuned_threshold": 0.45,
+      "fold_macro_f1_mean": 0.5086,
+      "fold_macro_f1_std": 0.0301,
+      "overall": {
+        "macro_f1": 0.526,
+        "weighted_f1": 0.7141,
+        "balanced_accuracy": 0.5368,
+        "accuracy": 0.6915,
+        "macro_pr_auc": 0.8309,
+        "macro_roc_auc": 0.4973,
+        "per_class_pr_auc": {
+          "other": 0.1846,
+          "hungry": 0.8309
+        },
+        "per_class": {
+          "other": {
+            "precision": 0.2054,
+            "recall": 0.3067,
+            "f1": 0.246,
+            "support": 75
+          },
+          "hungry": {
+            "precision": 0.8493,
+            "recall": 0.767,
+            "f1": 0.8061,
+            "support": 382
+          }
+        },
+        "confusion_matrix": [
+          [
+            23,
+            52
+          ],
+          [
+            89,
+            293
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.4574,
+            "balanced_accuracy": 0.4548,
+            "accuracy": 0.6873
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.5971,
+            "balanced_accuracy": 0.6088,
+            "accuracy": 0.6978
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.6761,
+            "mean_confidence": 0.7975
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.7794,
+            "mean_confidence": 0.7874
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.919,
+          "abstained_count": 37,
+          "accepted_accuracy": 0.6786,
+          "accepted_macro_f1": 0.5246
+        }
+      },
+      "feature_set": "classical"
+    },
+    {
+      "task": "binary",
+      "model": "svm_rbf",
+      "use_aug": true,
+      "tuned_threshold": 0.65,
+      "fold_macro_f1_mean": 0.4908,
+      "fold_macro_f1_std": 0.074,
+      "overall": {
+        "macro_f1": 0.5115,
+        "weighted_f1": 0.7082,
+        "balanced_accuracy": 0.5182,
+        "accuracy": 0.6871,
+        "macro_pr_auc": 0.832,
+        "macro_roc_auc": 0.4976,
+        "per_class_pr_auc": {
+          "other": 0.1706,
+          "hungry": 0.832
+        },
+        "per_class": {
+          "other": {
+            "precision": 0.1852,
+            "recall": 0.2667,
+            "f1": 0.2186,
+            "support": 75
+          },
+          "hungry": {
+            "precision": 0.8424,
+            "recall": 0.7696,
+            "f1": 0.8044,
+            "support": 382
+          }
+        },
+        "confusion_matrix": [
+          [
+            20,
+            55
+          ],
+          [
+            88,
+            294
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.4799,
+            "balanced_accuracy": 0.4815,
+            "accuracy": 0.7127
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.5345,
+            "balanced_accuracy": 0.5412,
+            "accuracy": 0.6484
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.6761,
+            "mean_confidence": 0.8084
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.75,
+            "mean_confidence": 0.8227
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.9453,
+          "abstained_count": 25,
+          "accepted_accuracy": 0.713,
+          "accepted_macro_f1": 0.505
+        }
+      },
+      "feature_set": "classical"
+    },
+    {
+      "task": "binary",
+      "model": "svm_rbf",
+      "use_aug": false,
+      "tuned_threshold": 0.825,
+      "fold_macro_f1_mean": 0.4553,
+      "fold_macro_f1_std": 0.0047,
+      "overall": {
+        "macro_f1": 0.5259,
+        "weighted_f1": 0.7238,
+        "balanced_accuracy": 0.5312,
+        "accuracy": 0.709,
+        "macro_pr_auc": 0.8346,
+        "macro_roc_auc": 0.5261,
+        "per_class_pr_auc": {
+          "other": 0.1755,
+          "hungry": 0.8346
+        },
+        "per_class": {
+          "other": {
+            "precision": 0.2041,
+            "recall": 0.2667,
+            "f1": 0.2312,
+            "support": 75
+          },
+          "hungry": {
+            "precision": 0.8468,
+            "recall": 0.7958,
+            "f1": 0.8205,
+            "support": 382
+          }
+        },
+        "confusion_matrix": [
+          [
+            20,
+            55
+          ],
+          [
+            78,
+            304
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.4724,
+            "balanced_accuracy": 0.4714,
+            "accuracy": 0.7164
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.5779,
+            "balanced_accuracy": 0.5819,
+            "accuracy": 0.6978
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.6941,
+            "mean_confidence": 0.8358
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.7941,
+            "mean_confidence": 0.8436
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 1.0,
+          "abstained_count": 0,
+          "accepted_accuracy": 0.709,
+          "accepted_macro_f1": 0.5259
+        }
+      },
+      "feature_set": "classical"
+    },
+    {
+      "task": "binary",
+      "model": "mlp",
+      "use_aug": true,
+      "tuned_threshold": 0.4,
+      "fold_macro_f1_mean": 0.5168,
+      "fold_macro_f1_std": 0.0368,
+      "overall": {
+        "macro_f1": 0.55,
+        "weighted_f1": 0.7656,
+        "balanced_accuracy": 0.5463,
+        "accuracy": 0.779,
+        "macro_pr_auc": 0.8451,
+        "macro_roc_auc": 0.5352,
+        "per_class_pr_auc": {
+          "other": 0.1893,
+          "hungry": 0.8451
+        },
+        "per_class": {
+          "other": {
+            "precision": 0.2679,
+            "recall": 0.2,
+            "f1": 0.229,
+            "support": 75
+          },
+          "hungry": {
+            "precision": 0.8504,
+            "recall": 0.8927,
+            "f1": 0.871,
+            "support": 382
+          }
+        },
+        "confusion_matrix": [
+          [
+            15,
+            60
+          ],
+          [
+            41,
+            341
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.5226,
+            "balanced_accuracy": 0.5214,
+            "accuracy": 0.8036
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.5701,
+            "balanced_accuracy": 0.5651,
+            "accuracy": 0.7418
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.7686,
+            "mean_confidence": 0.7926
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.8382,
+            "mean_confidence": 0.8238
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.9322,
+          "abstained_count": 31,
+          "accepted_accuracy": 0.7746,
+          "accepted_macro_f1": 0.5529
+        }
+      },
+      "feature_set": "classical"
+    },
+    {
+      "task": "binary",
+      "model": "mlp",
+      "use_aug": false,
+      "tuned_threshold": 0.4,
+      "fold_macro_f1_mean": 0.5264,
+      "fold_macro_f1_std": 0.0422,
+      "overall": {
+        "macro_f1": 0.5423,
+        "weighted_f1": 0.7408,
+        "balanced_accuracy": 0.5456,
+        "accuracy": 0.733,
+        "macro_pr_auc": 0.8631,
+        "macro_roc_auc": 0.574,
+        "per_class_pr_auc": {
+          "other": 0.2169,
+          "hungry": 0.8631
+        },
+        "per_class": {
+          "other": {
+            "precision": 0.2299,
+            "recall": 0.2667,
+            "f1": 0.2469,
+            "support": 75
+          },
+          "hungry": {
+            "precision": 0.8514,
+            "recall": 0.8246,
+            "f1": 0.8378,
+            "support": 382
+          }
+        },
+        "confusion_matrix": [
+          [
+            20,
+            55
+          ],
+          [
+            67,
+            315
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.5243,
+            "balanced_accuracy": 0.5271,
+            "accuracy": 0.7709
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.5472,
+            "balanced_accuracy": 0.5498,
+            "accuracy": 0.6758
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.7224,
+            "mean_confidence": 0.6956
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.7941,
+            "mean_confidence": 0.719
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.8665,
+          "abstained_count": 61,
+          "accepted_accuracy": 0.7323,
+          "accepted_macro_f1": 0.5549
+        }
+      },
+      "feature_set": "classical"
+    },
+    {
+      "task": "binary",
+      "model": "lightgbm",
+      "use_aug": true,
+      "tuned_threshold": 0.65,
+      "fold_macro_f1_mean": 0.4913,
+      "fold_macro_f1_std": 0.0429,
+      "overall": {
+        "macro_f1": 0.5053,
+        "weighted_f1": 0.7242,
+        "balanced_accuracy": 0.5056,
+        "accuracy": 0.7199,
+        "macro_pr_auc": 0.8593,
+        "macro_roc_auc": 0.5374,
+        "per_class_pr_auc": {
+          "other": 0.1884,
+          "hungry": 0.8593
+        },
+        "per_class": {
+          "other": {
+            "precision": 0.1728,
+            "recall": 0.1867,
+            "f1": 0.1795,
+            "support": 75
+          },
+          "hungry": {
+            "precision": 0.8378,
+            "recall": 0.8246,
+            "f1": 0.8311,
+            "support": 382
+          }
+        },
+        "confusion_matrix": [
+          [
+            14,
+            61
+          ],
+          [
+            67,
+            315
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.479,
+            "balanced_accuracy": 0.478,
+            "accuracy": 0.7491
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.5231,
+            "balanced_accuracy": 0.5229,
+            "accuracy": 0.6758
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.7249,
+            "mean_confidence": 0.8708
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.6912,
+            "mean_confidence": 0.8923
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.9584,
+          "abstained_count": 19,
+          "accepted_accuracy": 0.7443,
+          "accepted_macro_f1": 0.5066
+        }
+      },
+      "feature_set": "classical"
+    },
+    {
+      "task": "binary",
+      "model": "lightgbm",
+      "use_aug": false,
+      "tuned_threshold": 0.85,
+      "fold_macro_f1_mean": 0.4721,
+      "fold_macro_f1_std": 0.0529,
+      "overall": {
+        "macro_f1": 0.5292,
+        "weighted_f1": 0.7534,
+        "balanced_accuracy": 0.5278,
+        "accuracy": 0.7659,
+        "macro_pr_auc": 0.8375,
+        "macro_roc_auc": 0.5386,
+        "per_class_pr_auc": {
+          "other": 0.1954,
+          "hungry": 0.8375
+        },
+        "per_class": {
+          "other": {
+            "precision": 0.2241,
+            "recall": 0.1733,
+            "f1": 0.1955,
+            "support": 75
+          },
+          "hungry": {
+            "precision": 0.8446,
+            "recall": 0.8822,
+            "f1": 0.863,
+            "support": 382
+          }
+        },
+        "confusion_matrix": [
+          [
+            13,
+            62
+          ],
+          [
+            45,
+            337
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.4949,
+            "balanced_accuracy": 0.497,
+            "accuracy": 0.8036
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.5459,
+            "balanced_accuracy": 0.544,
+            "accuracy": 0.7088
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.7532,
+            "mean_confidence": 0.9314
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.8382,
+            "mean_confidence": 0.9623
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.9869,
+          "abstained_count": 6,
+          "accepted_accuracy": 0.7738,
+          "accepted_macro_f1": 0.5295
+        }
+      },
+      "feature_set": "classical"
+    },
+    {
+      "task": "4class",
+      "model": "logreg",
+      "use_aug": true,
+      "tuned_threshold": 0.5,
+      "fold_macro_f1_mean": 0.2081,
+      "fold_macro_f1_std": 0.0155,
+      "overall": {
+        "macro_f1": 0.2108,
+        "weighted_f1": 0.6373,
+        "balanced_accuracy": 0.2018,
+        "accuracy": 0.5886,
+        "macro_pr_auc": 0.2396,
+        "macro_roc_auc": 0.3838,
+        "per_class_pr_auc": {
+          "hungry": 0.8212,
+          "physical_distress": 0.0883,
+          "tired": 0.0354,
+          "burping": 0.0136
+        },
+        "per_class": {
+          "hungry": {
+            "precision": 0.825,
+            "recall": 0.6911,
+            "f1": 0.7521,
+            "support": 382
+          },
+          "physical_distress": {
+            "precision": 0.0746,
+            "recall": 0.1163,
+            "f1": 0.0909,
+            "support": 43
+          },
+          "tired": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 24
+          },
+          "burping": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            264,
+            57,
+            44,
+            17
+          ],
+          [
+            33,
+            5,
+            4,
+            1
+          ],
+          [
+            17,
+            4,
+            0,
+            3
+          ],
+          [
+            6,
+            1,
+            1,
+            0
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.1966,
+            "balanced_accuracy": 0.1812,
+            "accuracy": 0.5964
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.2296,
+            "balanced_accuracy": 0.2254,
+            "accuracy": 0.5769
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.5835,
+            "mean_confidence": 0.7756
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.6176,
+            "mean_confidence": 0.7566
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.8315,
+          "abstained_count": 77,
+          "accepted_accuracy": 0.6368,
+          "accepted_macro_f1": 0.2159
+        }
+      },
+      "feature_set": "classical"
+    },
+    {
+      "task": "4class",
+      "model": "logreg",
+      "use_aug": false,
+      "tuned_threshold": 0.5,
+      "fold_macro_f1_mean": 0.2012,
+      "fold_macro_f1_std": 0.0188,
+      "overall": {
+        "macro_f1": 0.2046,
+        "weighted_f1": 0.6301,
+        "balanced_accuracy": 0.1921,
+        "accuracy": 0.5733,
+        "macro_pr_auc": 0.2503,
+        "macro_roc_auc": 0.4129,
+        "per_class_pr_auc": {
+          "hungry": 0.8325,
+          "physical_distress": 0.116,
+          "tired": 0.0398,
+          "burping": 0.0128
+        },
+        "per_class": {
+          "hungry": {
+            "precision": 0.8323,
+            "recall": 0.6754,
+            "f1": 0.7457,
+            "support": 382
+          },
+          "physical_distress": {
+            "precision": 0.0597,
+            "recall": 0.093,
+            "f1": 0.0727,
+            "support": 43
+          },
+          "tired": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 24
+          },
+          "burping": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            258,
+            57,
+            49,
+            18
+          ],
+          [
+            29,
+            4,
+            6,
+            4
+          ],
+          [
+            19,
+            3,
+            0,
+            2
+          ],
+          [
+            4,
+            3,
+            1,
+            0
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.2016,
+            "balanced_accuracy": 0.1864,
+            "accuracy": 0.6145
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.2036,
+            "balanced_accuracy": 0.1942,
+            "accuracy": 0.511
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.5527,
+            "mean_confidence": 0.7664
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.6912,
+            "mean_confidence": 0.7611
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.8403,
+          "abstained_count": 73,
+          "accepted_accuracy": 0.6042,
+          "accepted_macro_f1": 0.2096
+        }
+      },
+      "feature_set": "classical"
+    },
+    {
+      "task": "4class",
+      "model": "svm_rbf",
+      "use_aug": true,
+      "tuned_threshold": 0.5,
+      "fold_macro_f1_mean": 0.2213,
+      "fold_macro_f1_std": 0.0151,
+      "overall": {
+        "macro_f1": 0.2209,
+        "weighted_f1": 0.72,
+        "balanced_accuracy": 0.2264,
+        "accuracy": 0.7396,
+        "macro_pr_auc": 0.2427,
+        "macro_roc_auc": 0.4131,
+        "per_class_pr_auc": {
+          "hungry": 0.8357,
+          "physical_distress": 0.0775,
+          "tired": 0.0427,
+          "burping": 0.0149
+        },
+        "per_class": {
+          "hungry": {
+            "precision": 0.8362,
+            "recall": 0.8822,
+            "f1": 0.8586,
+            "support": 382
+          },
+          "physical_distress": {
+            "precision": 0.027,
+            "recall": 0.0233,
+            "f1": 0.025,
+            "support": 43
+          },
+          "tired": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 24
+          },
+          "burping": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            337,
+            33,
+            8,
+            4
+          ],
+          [
+            37,
+            1,
+            4,
+            1
+          ],
+          [
+            22,
+            2,
+            0,
+            0
+          ],
+          [
+            7,
+            1,
+            0,
+            0
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.2202,
+            "balanced_accuracy": 0.2229,
+            "accuracy": 0.7782
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.2204,
+            "balanced_accuracy": 0.2285,
+            "accuracy": 0.6813
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.7378,
+            "mean_confidence": 0.7461
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.75,
+            "mean_confidence": 0.7568
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.9934,
+          "abstained_count": 3,
+          "accepted_accuracy": 0.7445,
+          "accepted_macro_f1": 0.2217
+        }
+      },
+      "feature_set": "classical"
+    },
+    {
+      "task": "4class",
+      "model": "svm_rbf",
+      "use_aug": false,
+      "tuned_threshold": 0.5,
+      "fold_macro_f1_mean": 0.2276,
+      "fold_macro_f1_std": 0.0024,
+      "overall": {
+        "macro_f1": 0.2277,
+        "weighted_f1": 0.7612,
+        "balanced_accuracy": 0.25,
+        "accuracy": 0.8359,
+        "macro_pr_auc": 0.2563,
+        "macro_roc_auc": 0.5182,
+        "per_class_pr_auc": {
+          "hungry": 0.8119,
+          "physical_distress": 0.1111,
+          "tired": 0.0812,
+          "burping": 0.0209
+        },
+        "per_class": {
+          "hungry": {
+            "precision": 0.8359,
+            "recall": 1.0,
+            "f1": 0.9106,
+            "support": 382
+          },
+          "physical_distress": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 43
+          },
+          "tired": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 24
+          },
+          "burping": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            382,
+            0,
+            0,
+            0
+          ],
+          [
+            43,
+            0,
+            0,
+            0
+          ],
+          [
+            24,
+            0,
+            0,
+            0
+          ],
+          [
+            8,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.233,
+            "balanced_accuracy": 0.25,
+            "accuracy": 0.8727
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.2191,
+            "balanced_accuracy": 0.25,
+            "accuracy": 0.7802
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.8355,
+            "mean_confidence": 0.8404
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.8382,
+            "mean_confidence": 0.8281
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 1.0,
+          "abstained_count": 0,
+          "accepted_accuracy": 0.8359,
+          "accepted_macro_f1": 0.2277
+        }
+      },
+      "feature_set": "classical"
+    },
+    {
+      "task": "4class",
+      "model": "mlp",
+      "use_aug": true,
+      "tuned_threshold": 0.5,
+      "fold_macro_f1_mean": 0.2275,
+      "fold_macro_f1_std": 0.0132,
+      "overall": {
+        "macro_f1": 0.2296,
+        "weighted_f1": 0.7153,
+        "balanced_accuracy": 0.2288,
+        "accuracy": 0.7133,
+        "macro_pr_auc": 0.2508,
+        "macro_roc_auc": 0.4054,
+        "per_class_pr_auc": {
+          "hungry": 0.8373,
+          "physical_distress": 0.112,
+          "tired": 0.0402,
+          "burping": 0.0136
+        },
+        "per_class": {
+          "hungry": {
+            "precision": 0.85,
+            "recall": 0.8455,
+            "f1": 0.8478,
+            "support": 382
+          },
+          "physical_distress": {
+            "precision": 0.0714,
+            "recall": 0.0698,
+            "f1": 0.0706,
+            "support": 43
+          },
+          "tired": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 24
+          },
+          "burping": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            323,
+            32,
+            15,
+            12
+          ],
+          [
+            34,
+            3,
+            4,
+            2
+          ],
+          [
+            18,
+            5,
+            0,
+            1
+          ],
+          [
+            5,
+            2,
+            1,
+            0
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.2259,
+            "balanced_accuracy": 0.2228,
+            "accuracy": 0.7418
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.2332,
+            "balanced_accuracy": 0.2351,
+            "accuracy": 0.6703
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.7095,
+            "mean_confidence": 0.7798
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.7353,
+            "mean_confidence": 0.8291
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.86,
+          "abstained_count": 64,
+          "accepted_accuracy": 0.7583,
+          "accepted_macro_f1": 0.2338
+        }
+      },
+      "feature_set": "classical"
+    },
+    {
+      "task": "4class",
+      "model": "mlp",
+      "use_aug": false,
+      "tuned_threshold": 0.5,
+      "fold_macro_f1_mean": 0.1953,
+      "fold_macro_f1_std": 0.0355,
+      "overall": {
+        "macro_f1": 0.2089,
+        "weighted_f1": 0.5888,
+        "balanced_accuracy": 0.1997,
+        "accuracy": 0.4989,
+        "macro_pr_auc": 0.2526,
+        "macro_roc_auc": 0.4192,
+        "per_class_pr_auc": {
+          "hungry": 0.8567,
+          "physical_distress": 0.1016,
+          "tired": 0.0393,
+          "burping": 0.0126
+        },
+        "per_class": {
+          "hungry": {
+            "precision": 0.8594,
+            "recall": 0.5759,
+            "f1": 0.6897,
+            "support": 382
+          },
+          "physical_distress": {
+            "precision": 0.0952,
+            "recall": 0.1395,
+            "f1": 0.1132,
+            "support": 43
+          },
+          "tired": {
+            "precision": 0.0204,
+            "recall": 0.0833,
+            "f1": 0.0328,
+            "support": 24
+          },
+          "burping": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            220,
+            48,
+            83,
+            31
+          ],
+          [
+            20,
+            6,
+            12,
+            5
+          ],
+          [
+            13,
+            5,
+            2,
+            4
+          ],
+          [
+            3,
+            4,
+            1,
+            0
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.2005,
+            "balanced_accuracy": 0.1914,
+            "accuracy": 0.5564
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.2072,
+            "balanced_accuracy": 0.2002,
+            "accuracy": 0.4121
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.4936,
+            "mean_confidence": 0.5599
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.5294,
+            "mean_confidence": 0.5908
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.4617,
+          "abstained_count": 246,
+          "accepted_accuracy": 0.6161,
+          "accepted_macro_f1": 0.2226
+        }
+      },
+      "feature_set": "classical"
+    },
+    {
+      "task": "4class",
+      "model": "lightgbm",
+      "use_aug": true,
+      "tuned_threshold": 0.5,
+      "fold_macro_f1_mean": 0.2327,
+      "fold_macro_f1_std": 0.023,
+      "overall": {
+        "macro_f1": 0.2308,
+        "weighted_f1": 0.7476,
+        "balanced_accuracy": 0.2434,
+        "accuracy": 0.7965,
+        "macro_pr_auc": 0.253,
+        "macro_roc_auc": 0.4681,
+        "per_class_pr_auc": {
+          "hungry": 0.8519,
+          "physical_distress": 0.1032,
+          "tired": 0.0421,
+          "burping": 0.015
+        },
+        "per_class": {
+          "hungry": {
+            "precision": 0.8383,
+            "recall": 0.9503,
+            "f1": 0.8908,
+            "support": 382
+          },
+          "physical_distress": {
+            "precision": 0.0526,
+            "recall": 0.0233,
+            "f1": 0.0323,
+            "support": 43
+          },
+          "tired": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 24
+          },
+          "burping": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            363,
+            15,
+            2,
+            2
+          ],
+          [
+            41,
+            1,
+            1,
+            0
+          ],
+          [
+            22,
+            2,
+            0,
+            0
+          ],
+          [
+            7,
+            1,
+            0,
+            0
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.2265,
+            "balanced_accuracy": 0.2365,
+            "accuracy": 0.8255
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.2338,
+            "balanced_accuracy": 0.2513,
+            "accuracy": 0.7527
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.7995,
+            "mean_confidence": 0.9207
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.7794,
+            "mean_confidence": 0.9533
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.9716,
+          "abstained_count": 13,
+          "accepted_accuracy": 0.8108,
+          "accepted_macro_f1": 0.2336
+        }
+      },
+      "feature_set": "classical"
+    },
+    {
+      "task": "4class",
+      "model": "lightgbm",
+      "use_aug": false,
+      "tuned_threshold": 0.5,
+      "fold_macro_f1_mean": 0.2273,
+      "fold_macro_f1_std": 0.002,
+      "overall": {
+        "macro_f1": 0.2273,
+        "weighted_f1": 0.7601,
+        "balanced_accuracy": 0.2493,
+        "accuracy": 0.8337,
+        "macro_pr_auc": 0.2577,
+        "macro_roc_auc": 0.4541,
+        "per_class_pr_auc": {
+          "hungry": 0.8442,
+          "physical_distress": 0.1158,
+          "tired": 0.0559,
+          "burping": 0.0149
+        },
+        "per_class": {
+          "hungry": {
+            "precision": 0.8355,
+            "recall": 0.9974,
+            "f1": 0.9093,
+            "support": 382
+          },
+          "physical_distress": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 43
+          },
+          "tired": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 24
+          },
+          "burping": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            381,
+            1,
+            0,
+            0
+          ],
+          [
+            43,
+            0,
+            0,
+            0
+          ],
+          [
+            24,
+            0,
+            0,
+            0
+          ],
+          [
+            8,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.2325,
+            "balanced_accuracy": 0.249,
+            "accuracy": 0.8691
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.2191,
+            "balanced_accuracy": 0.25,
+            "accuracy": 0.7802
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.8329,
+            "mean_confidence": 0.9796
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.8382,
+            "mean_confidence": 0.991
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.9956,
+          "abstained_count": 2,
+          "accepted_accuracy": 0.8374,
+          "accepted_macro_f1": 0.2279
+        }
+      },
+      "feature_set": "classical"
+    },
+    {
+      "task": "5class",
+      "model": "logreg",
+      "use_aug": true,
+      "tuned_threshold": 0.5,
+      "fold_macro_f1_mean": 0.159,
+      "fold_macro_f1_std": 0.0126,
+      "overall": {
+        "macro_f1": 0.1595,
+        "weighted_f1": 0.6269,
+        "balanced_accuracy": 0.1504,
+        "accuracy": 0.5711,
+        "macro_pr_auc": 0.191,
+        "macro_roc_auc": 0.3937,
+        "per_class_pr_auc": {
+          "hungry": 0.8221,
+          "discomfort": 0.0525,
+          "tired": 0.0352,
+          "belly_pain": 0.0314,
+          "burping": 0.0137
+        },
+        "per_class": {
+          "hungry": {
+            "precision": 0.8301,
+            "recall": 0.678,
+            "f1": 0.7464,
+            "support": 382
+          },
+          "discomfort": {
+            "precision": 0.0392,
+            "recall": 0.0741,
+            "f1": 0.0513,
+            "support": 27
+          },
+          "tired": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 24
+          },
+          "belly_pain": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 16
+          },
+          "burping": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            259,
+            44,
+            37,
+            23,
+            19
+          ],
+          [
+            20,
+            2,
+            2,
+            3,
+            0
+          ],
+          [
+            16,
+            4,
+            0,
+            1,
+            3
+          ],
+          [
+            12,
+            0,
+            2,
+            0,
+            2
+          ],
+          [
+            5,
+            1,
+            1,
+            1,
+            0
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.1609,
+            "balanced_accuracy": 0.1483,
+            "accuracy": 0.5964
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.157,
+            "balanced_accuracy": 0.1534,
+            "accuracy": 0.533
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.5707,
+            "mean_confidence": 0.7439
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.5735,
+            "mean_confidence": 0.7771
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.7877,
+          "abstained_count": 97,
+          "accepted_accuracy": 0.6194,
+          "accepted_macro_f1": 0.1633
+        }
+      },
+      "feature_set": "classical"
+    },
+    {
+      "task": "5class",
+      "model": "logreg",
+      "use_aug": false,
+      "tuned_threshold": 0.5,
+      "fold_macro_f1_mean": 0.1581,
+      "fold_macro_f1_std": 0.0132,
+      "overall": {
+        "macro_f1": 0.1579,
+        "weighted_f1": 0.6068,
+        "balanced_accuracy": 0.1494,
+        "accuracy": 0.5383,
+        "macro_pr_auc": 0.1931,
+        "macro_roc_auc": 0.4115,
+        "per_class_pr_auc": {
+          "hungry": 0.8279,
+          "discomfort": 0.0531,
+          "tired": 0.0392,
+          "belly_pain": 0.0321,
+          "burping": 0.0132
+        },
+        "per_class": {
+          "hungry": {
+            "precision": 0.8322,
+            "recall": 0.6361,
+            "f1": 0.7211,
+            "support": 382
+          },
+          "discomfort": {
+            "precision": 0.0492,
+            "recall": 0.1111,
+            "f1": 0.0682,
+            "support": 27
+          },
+          "tired": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 24
+          },
+          "belly_pain": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 16
+          },
+          "burping": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            243,
+            53,
+            47,
+            19,
+            20
+          ],
+          [
+            18,
+            3,
+            2,
+            3,
+            1
+          ],
+          [
+            18,
+            2,
+            0,
+            2,
+            2
+          ],
+          [
+            9,
+            1,
+            4,
+            0,
+            2
+          ],
+          [
+            4,
+            2,
+            1,
+            1,
+            0
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.1553,
+            "balanced_accuracy": 0.1417,
+            "accuracy": 0.5673
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.1602,
+            "balanced_accuracy": 0.1603,
+            "accuracy": 0.4945
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.5321,
+            "mean_confidence": 0.7256
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.5735,
+            "mean_confidence": 0.7553
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.7746,
+          "abstained_count": 103,
+          "accepted_accuracy": 0.596,
+          "accepted_macro_f1": 0.1711
+        }
+      },
+      "feature_set": "classical"
+    },
+    {
+      "task": "5class",
+      "model": "svm_rbf",
+      "use_aug": true,
+      "tuned_threshold": 0.5,
+      "fold_macro_f1_mean": 0.1798,
+      "fold_macro_f1_std": 0.0181,
+      "overall": {
+        "macro_f1": 0.1807,
+        "weighted_f1": 0.7203,
+        "balanced_accuracy": 0.1837,
+        "accuracy": 0.7352,
+        "macro_pr_auc": 0.1977,
+        "macro_roc_auc": 0.4512,
+        "per_class_pr_auc": {
+          "hungry": 0.8428,
+          "discomfort": 0.0511,
+          "tired": 0.0469,
+          "belly_pain": 0.0319,
+          "burping": 0.0156
+        },
+        "per_class": {
+          "hungry": {
+            "precision": 0.8417,
+            "recall": 0.877,
+            "f1": 0.859,
+            "support": 382
+          },
+          "discomfort": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 27
+          },
+          "tired": {
+            "precision": 0.0476,
+            "recall": 0.0417,
+            "f1": 0.0444,
+            "support": 24
+          },
+          "belly_pain": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 16
+          },
+          "burping": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            335,
+            19,
+            14,
+            11,
+            3
+          ],
+          [
+            25,
+            0,
+            2,
+            0,
+            0
+          ],
+          [
+            21,
+            2,
+            1,
+            0,
+            0
+          ],
+          [
+            10,
+            1,
+            4,
+            0,
+            1
+          ],
+          [
+            7,
+            0,
+            0,
+            1,
+            0
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.1954,
+            "balanced_accuracy": 0.1957,
+            "accuracy": 0.7782
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.1643,
+            "balanced_accuracy": 0.1718,
+            "accuracy": 0.6703
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.7249,
+            "mean_confidence": 0.716
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.7941,
+            "mean_confidence": 0.7313
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.919,
+          "abstained_count": 37,
+          "accepted_accuracy": 0.7881,
+          "accepted_macro_f1": 0.1772
+        }
+      },
+      "feature_set": "classical"
+    },
+    {
+      "task": "5class",
+      "model": "svm_rbf",
+      "use_aug": false,
+      "tuned_threshold": 0.5,
+      "fold_macro_f1_mean": 0.1821,
+      "fold_macro_f1_std": 0.0019,
+      "overall": {
+        "macro_f1": 0.1821,
+        "weighted_f1": 0.7612,
+        "balanced_accuracy": 0.2,
+        "accuracy": 0.8359,
+        "macro_pr_auc": 0.2014,
+        "macro_roc_auc": 0.475,
+        "per_class_pr_auc": {
+          "hungry": 0.8143,
+          "discomfort": 0.0651,
+          "tired": 0.0839,
+          "belly_pain": 0.0241,
+          "burping": 0.0193
+        },
+        "per_class": {
+          "hungry": {
+            "precision": 0.8359,
+            "recall": 1.0,
+            "f1": 0.9106,
+            "support": 382
+          },
+          "discomfort": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 27
+          },
+          "tired": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 24
+          },
+          "belly_pain": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 16
+          },
+          "burping": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            382,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            27,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            24,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            16,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            8,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.1864,
+            "balanced_accuracy": 0.2,
+            "accuracy": 0.8727
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.1753,
+            "balanced_accuracy": 0.2,
+            "accuracy": 0.7802
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.8355,
+            "mean_confidence": 0.8415
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.8382,
+            "mean_confidence": 0.8321
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 1.0,
+          "abstained_count": 0,
+          "accepted_accuracy": 0.8359,
+          "accepted_macro_f1": 0.1821
+        }
+      },
+      "feature_set": "classical"
+    },
+    {
+      "task": "5class",
+      "model": "mlp",
+      "use_aug": true,
+      "tuned_threshold": 0.5,
+      "fold_macro_f1_mean": 0.1838,
+      "fold_macro_f1_std": 0.0289,
+      "overall": {
+        "macro_f1": 0.1849,
+        "weighted_f1": 0.6913,
+        "balanced_accuracy": 0.1828,
+        "accuracy": 0.674,
+        "macro_pr_auc": 0.1962,
+        "macro_roc_auc": 0.4389,
+        "per_class_pr_auc": {
+          "hungry": 0.8324,
+          "discomfort": 0.0615,
+          "tired": 0.0396,
+          "belly_pain": 0.0316,
+          "burping": 0.0157
+        },
+        "per_class": {
+          "hungry": {
+            "precision": 0.8425,
+            "recall": 0.7984,
+            "f1": 0.8199,
+            "support": 382
+          },
+          "discomfort": {
+            "precision": 0.0667,
+            "recall": 0.0741,
+            "f1": 0.0702,
+            "support": 27
+          },
+          "tired": {
+            "precision": 0.0294,
+            "recall": 0.0417,
+            "f1": 0.0345,
+            "support": 24
+          },
+          "belly_pain": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 16
+          },
+          "burping": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            305,
+            24,
+            28,
+            14,
+            11
+          ],
+          [
+            23,
+            2,
+            0,
+            2,
+            0
+          ],
+          [
+            19,
+            2,
+            1,
+            1,
+            1
+          ],
+          [
+            9,
+            2,
+            4,
+            0,
+            1
+          ],
+          [
+            6,
+            0,
+            1,
+            1,
+            0
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.1888,
+            "balanced_accuracy": 0.1873,
+            "accuracy": 0.6909
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.1807,
+            "balanced_accuracy": 0.183,
+            "accuracy": 0.6484
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.6684,
+            "mean_confidence": 0.7404
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.7059,
+            "mean_confidence": 0.7911
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.7943,
+          "abstained_count": 94,
+          "accepted_accuracy": 0.7218,
+          "accepted_macro_f1": 0.1806
+        }
+      },
+      "feature_set": "classical"
+    },
+    {
+      "task": "5class",
+      "model": "mlp",
+      "use_aug": false,
+      "tuned_threshold": 0.5,
+      "fold_macro_f1_mean": 0.1638,
+      "fold_macro_f1_std": 0.0183,
+      "overall": {
+        "macro_f1": 0.1646,
+        "weighted_f1": 0.6087,
+        "balanced_accuracy": 0.1622,
+        "accuracy": 0.5339,
+        "macro_pr_auc": 0.1975,
+        "macro_roc_auc": 0.411,
+        "per_class_pr_auc": {
+          "hungry": 0.8412,
+          "discomfort": 0.0662,
+          "tired": 0.0414,
+          "belly_pain": 0.0246,
+          "burping": 0.0139
+        },
+        "per_class": {
+          "hungry": {
+            "precision": 0.8505,
+            "recall": 0.6257,
+            "f1": 0.721,
+            "support": 382
+          },
+          "discomfort": {
+            "precision": 0.0704,
+            "recall": 0.1852,
+            "f1": 0.102,
+            "support": 27
+          },
+          "tired": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 24
+          },
+          "belly_pain": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 16
+          },
+          "burping": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            239,
+            58,
+            31,
+            18,
+            36
+          ],
+          [
+            16,
+            5,
+            0,
+            4,
+            2
+          ],
+          [
+            16,
+            5,
+            0,
+            2,
+            1
+          ],
+          [
+            6,
+            2,
+            4,
+            0,
+            4
+          ],
+          [
+            4,
+            1,
+            1,
+            2,
+            0
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.1718,
+            "balanced_accuracy": 0.17,
+            "accuracy": 0.5891
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.1523,
+            "balanced_accuracy": 0.149,
+            "accuracy": 0.4505
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.5167,
+            "mean_confidence": 0.534
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.6324,
+            "mean_confidence": 0.5906
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.4376,
+          "abstained_count": 257,
+          "accepted_accuracy": 0.675,
+          "accepted_macro_f1": 0.1764
+        }
+      },
+      "feature_set": "classical"
+    },
+    {
+      "task": "5class",
+      "model": "lightgbm",
+      "use_aug": true,
+      "tuned_threshold": 0.5,
+      "fold_macro_f1_mean": 0.1796,
+      "fold_macro_f1_std": 0.002,
+      "overall": {
+        "macro_f1": 0.1796,
+        "weighted_f1": 0.7507,
+        "balanced_accuracy": 0.1937,
+        "accuracy": 0.8096,
+        "macro_pr_auc": 0.2067,
+        "macro_roc_auc": 0.4765,
+        "per_class_pr_auc": {
+          "hungry": 0.8506,
+          "discomfort": 0.0549,
+          "tired": 0.0475,
+          "belly_pain": 0.0676,
+          "burping": 0.0131
+        },
+        "per_class": {
+          "hungry": {
+            "precision": 0.8371,
+            "recall": 0.9686,
+            "f1": 0.8981,
+            "support": 382
+          },
+          "discomfort": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 27
+          },
+          "tired": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 24
+          },
+          "belly_pain": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 16
+          },
+          "burping": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            370,
+            6,
+            1,
+            3,
+            2
+          ],
+          [
+            27,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            23,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            15,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            7,
+            0,
+            0,
+            1,
+            0
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.1833,
+            "balanced_accuracy": 0.1925,
+            "accuracy": 0.84
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.1738,
+            "balanced_accuracy": 0.1958,
+            "accuracy": 0.7637
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.8098,
+            "mean_confidence": 0.9475
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.8088,
+            "mean_confidence": 0.9655
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.9803,
+          "abstained_count": 9,
+          "accepted_accuracy": 0.817,
+          "accepted_macro_f1": 0.1805
+        }
+      },
+      "feature_set": "classical"
+    },
+    {
+      "task": "5class",
+      "model": "lightgbm",
+      "use_aug": false,
+      "tuned_threshold": 0.5,
+      "fold_macro_f1_mean": 0.1818,
+      "fold_macro_f1_std": 0.0016,
+      "overall": {
+        "macro_f1": 0.1819,
+        "weighted_f1": 0.7601,
+        "balanced_accuracy": 0.1995,
+        "accuracy": 0.8337,
+        "macro_pr_auc": 0.2088,
+        "macro_roc_auc": 0.5005,
+        "per_class_pr_auc": {
+          "hungry": 0.8479,
+          "discomfort": 0.074,
+          "tired": 0.0551,
+          "belly_pain": 0.0504,
+          "burping": 0.0166
+        },
+        "per_class": {
+          "hungry": {
+            "precision": 0.8355,
+            "recall": 0.9974,
+            "f1": 0.9093,
+            "support": 382
+          },
+          "discomfort": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 27
+          },
+          "tired": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 24
+          },
+          "belly_pain": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 16
+          },
+          "burping": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            381,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            27,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            24,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            16,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            8,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.186,
+            "balanced_accuracy": 0.1992,
+            "accuracy": 0.8691
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.1753,
+            "balanced_accuracy": 0.2,
+            "accuracy": 0.7802
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.8329,
+            "mean_confidence": 0.9852
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.8382,
+            "mean_confidence": 0.9932
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 1.0,
+          "abstained_count": 0,
+          "accepted_accuracy": 0.8337,
+          "accepted_macro_f1": 0.1819
+        }
+      },
+      "feature_set": "classical"
+    },
+    {
+      "task": "binary",
+      "model": "logreg",
+      "use_aug": true,
+      "tuned_threshold": 0.775,
+      "fold_macro_f1_mean": 0.5105,
+      "fold_macro_f1_std": 0.0461,
+      "overall": {
+        "macro_f1": 0.5265,
+        "weighted_f1": 0.7388,
+        "balanced_accuracy": 0.5268,
+        "accuracy": 0.7374,
+        "macro_pr_auc": 0.8509,
+        "macro_roc_auc": 0.5223,
+        "per_class_pr_auc": {
+          "other": 0.1919,
+          "hungry": 0.8509
+        },
+        "per_class": {
+          "other": {
+            "precision": 0.2078,
+            "recall": 0.2133,
+            "f1": 0.2105,
+            "support": 75
+          },
+          "hungry": {
+            "precision": 0.8447,
+            "recall": 0.8403,
+            "f1": 0.8425,
+            "support": 382
+          }
+        },
+        "confusion_matrix": [
+          [
+            16,
+            59
+          ],
+          [
+            61,
+            321
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.5219,
+            "balanced_accuracy": 0.525,
+            "accuracy": 0.7673
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.5251,
+            "balanced_accuracy": 0.5245,
+            "accuracy": 0.6923
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.7481,
+            "mean_confidence": 0.921
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.6765,
+            "mean_confidence": 0.8977
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.9759,
+          "abstained_count": 11,
+          "accepted_accuracy": 0.7534,
+          "accepted_macro_f1": 0.534
+        }
+      },
+      "feature_set": "ast"
+    },
+    {
+      "task": "binary",
+      "model": "logreg",
+      "use_aug": false,
+      "tuned_threshold": 0.2,
+      "fold_macro_f1_mean": 0.4884,
+      "fold_macro_f1_std": 0.0388,
+      "overall": {
+        "macro_f1": 0.5186,
+        "weighted_f1": 0.7719,
+        "balanced_accuracy": 0.5244,
+        "accuracy": 0.814,
+        "macro_pr_auc": 0.8406,
+        "macro_roc_auc": 0.4999,
+        "per_class_pr_auc": {
+          "other": 0.1743,
+          "hungry": 0.8406
+        },
+        "per_class": {
+          "other": {
+            "precision": 0.2917,
+            "recall": 0.0933,
+            "f1": 0.1414,
+            "support": 75
+          },
+          "hungry": {
+            "precision": 0.843,
+            "recall": 0.9555,
+            "f1": 0.8957,
+            "support": 382
+          }
+        },
+        "confusion_matrix": [
+          [
+            7,
+            68
+          ],
+          [
+            17,
+            365
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.557,
+            "balanced_accuracy": 0.5485,
+            "accuracy": 0.8509
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.472,
+            "balanced_accuracy": 0.5039,
+            "accuracy": 0.7582
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.8175,
+            "mean_confidence": 0.9092
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.7941,
+            "mean_confidence": 0.8959
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.9781,
+          "abstained_count": 10,
+          "accepted_accuracy": 0.8098,
+          "accepted_macro_f1": 0.5172
+        }
+      },
+      "feature_set": "ast"
+    },
+    {
+      "task": "binary",
+      "model": "svm_rbf",
+      "use_aug": true,
+      "tuned_threshold": 0.7,
+      "fold_macro_f1_mean": 0.5028,
+      "fold_macro_f1_std": 0.0496,
+      "overall": {
+        "macro_f1": 0.5581,
+        "weighted_f1": 0.7731,
+        "balanced_accuracy": 0.5529,
+        "accuracy": 0.7899,
+        "macro_pr_auc": 0.8379,
+        "macro_roc_auc": 0.5321,
+        "per_class_pr_auc": {
+          "other": 0.2196,
+          "hungry": 0.8379
+        },
+        "per_class": {
+          "other": {
+            "precision": 0.2941,
+            "recall": 0.2,
+            "f1": 0.2381,
+            "support": 75
+          },
+          "hungry": {
+            "precision": 0.8522,
+            "recall": 0.9058,
+            "f1": 0.8782,
+            "support": 382
+          }
+        },
+        "confusion_matrix": [
+          [
+            15,
+            60
+          ],
+          [
+            36,
+            346
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.5496,
+            "balanced_accuracy": 0.5479,
+            "accuracy": 0.8073
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.5651,
+            "balanced_accuracy": 0.5613,
+            "accuracy": 0.7637
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.8149,
+            "mean_confidence": 0.8421
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.6471,
+            "mean_confidence": 0.7719
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.9803,
+          "abstained_count": 9,
+          "accepted_accuracy": 0.7991,
+          "accepted_macro_f1": 0.5477
+        }
+      },
+      "feature_set": "ast"
+    },
+    {
+      "task": "binary",
+      "model": "svm_rbf",
+      "use_aug": false,
+      "tuned_threshold": 0.8,
+      "fold_macro_f1_mean": 0.4553,
+      "fold_macro_f1_std": 0.0047,
+      "overall": {
+        "macro_f1": 0.4999,
+        "weighted_f1": 0.7469,
+        "balanced_accuracy": 0.5036,
+        "accuracy": 0.7702,
+        "macro_pr_auc": 0.8075,
+        "macro_roc_auc": 0.4692,
+        "per_class_pr_auc": {
+          "other": 0.1751,
+          "hungry": 0.8075
+        },
+        "per_class": {
+          "other": {
+            "precision": 0.1739,
+            "recall": 0.1067,
+            "f1": 0.1322,
+            "support": 75
+          },
+          "hungry": {
+            "precision": 0.837,
+            "recall": 0.9005,
+            "f1": 0.8676,
+            "support": 382
+          }
+        },
+        "confusion_matrix": [
+          [
+            8,
+            67
+          ],
+          [
+            38,
+            344
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.491,
+            "balanced_accuracy": 0.4929,
+            "accuracy": 0.7964
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.5044,
+            "balanced_accuracy": 0.5132,
+            "accuracy": 0.7308
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.7635,
+            "mean_confidence": 0.836
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.8088,
+            "mean_confidence": 0.8438
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 1.0,
+          "abstained_count": 0,
+          "accepted_accuracy": 0.7702,
+          "accepted_macro_f1": 0.4999
+        }
+      },
+      "feature_set": "ast"
+    },
+    {
+      "task": "binary",
+      "model": "mlp",
+      "use_aug": true,
+      "tuned_threshold": 0.25,
+      "fold_macro_f1_mean": 0.5091,
+      "fold_macro_f1_std": 0.0687,
+      "overall": {
+        "macro_f1": 0.5407,
+        "weighted_f1": 0.7871,
+        "balanced_accuracy": 0.5416,
+        "accuracy": 0.8337,
+        "macro_pr_auc": 0.8484,
+        "macro_roc_auc": 0.5263,
+        "per_class_pr_auc": {
+          "other": 0.2041,
+          "hungry": 0.8484
+        },
+        "per_class": {
+          "other": {
+            "precision": 0.4706,
+            "recall": 0.1067,
+            "f1": 0.1739,
+            "support": 75
+          },
+          "hungry": {
+            "precision": 0.8477,
+            "recall": 0.9764,
+            "f1": 0.9075,
+            "support": 382
+          }
+        },
+        "confusion_matrix": [
+          [
+            8,
+            67
+          ],
+          [
+            9,
+            373
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.5388,
+            "balanced_accuracy": 0.5366,
+            "accuracy": 0.8727
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.5325,
+            "balanced_accuracy": 0.5414,
+            "accuracy": 0.7747
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.8329,
+            "mean_confidence": 0.8998
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.8382,
+            "mean_confidence": 0.8942
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.965,
+          "abstained_count": 16,
+          "accepted_accuracy": 0.8322,
+          "accepted_macro_f1": 0.5422
+        }
+      },
+      "feature_set": "ast"
+    },
+    {
+      "task": "binary",
+      "model": "mlp",
+      "use_aug": false,
+      "tuned_threshold": 0.375,
+      "fold_macro_f1_mean": 0.4872,
+      "fold_macro_f1_std": 0.0289,
+      "overall": {
+        "macro_f1": 0.5309,
+        "weighted_f1": 0.7433,
+        "balanced_accuracy": 0.5308,
+        "accuracy": 0.744,
+        "macro_pr_auc": 0.8511,
+        "macro_roc_auc": 0.528,
+        "per_class_pr_auc": {
+          "other": 0.1829,
+          "hungry": 0.8511
+        },
+        "per_class": {
+          "other": {
+            "precision": 0.2162,
+            "recall": 0.2133,
+            "f1": 0.2148,
+            "support": 75
+          },
+          "hungry": {
+            "precision": 0.846,
+            "recall": 0.8482,
+            "f1": 0.8471,
+            "support": 382
+          }
+        },
+        "confusion_matrix": [
+          [
+            16,
+            59
+          ],
+          [
+            58,
+            324
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.5572,
+            "balanced_accuracy": 0.5619,
+            "accuracy": 0.7891
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.4945,
+            "balanced_accuracy": 0.496,
+            "accuracy": 0.6758
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.7558,
+            "mean_confidence": 0.8219
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.6765,
+            "mean_confidence": 0.8309
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.9344,
+          "abstained_count": 30,
+          "accepted_accuracy": 0.7377,
+          "accepted_macro_f1": 0.5322
+        }
+      },
+      "feature_set": "ast"
+    },
+    {
+      "task": "binary",
+      "model": "lightgbm",
+      "use_aug": true,
+      "tuned_threshold": 0.85,
+      "fold_macro_f1_mean": 0.452,
+      "fold_macro_f1_std": 0.0048,
+      "overall": {
+        "macro_f1": 0.5189,
+        "weighted_f1": 0.7615,
+        "balanced_accuracy": 0.5207,
+        "accuracy": 0.7899,
+        "macro_pr_auc": 0.8158,
+        "macro_roc_auc": 0.4738,
+        "per_class_pr_auc": {
+          "other": 0.166,
+          "hungry": 0.8158
+        },
+        "per_class": {
+          "other": {
+            "precision": 0.2308,
+            "recall": 0.12,
+            "f1": 0.1579,
+            "support": 75
+          },
+          "hungry": {
+            "precision": 0.8421,
+            "recall": 0.9215,
+            "f1": 0.88,
+            "support": 382
+          }
+        },
+        "confusion_matrix": [
+          [
+            9,
+            66
+          ],
+          [
+            30,
+            352
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.5137,
+            "balanced_accuracy": 0.5158,
+            "accuracy": 0.8364
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.5105,
+            "balanced_accuracy": 0.5151,
+            "accuracy": 0.7198
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.7995,
+            "mean_confidence": 0.9581
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.7353,
+            "mean_confidence": 0.9403
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.9978,
+          "abstained_count": 1,
+          "accepted_accuracy": 0.7917,
+          "accepted_macro_f1": 0.5202
+        }
+      },
+      "feature_set": "ast"
+    },
+    {
+      "task": "binary",
+      "model": "lightgbm",
+      "use_aug": false,
+      "tuned_threshold": 0.775,
+      "fold_macro_f1_mean": 0.4777,
+      "fold_macro_f1_std": 0.0378,
+      "overall": {
+        "macro_f1": 0.5059,
+        "weighted_f1": 0.7652,
+        "balanced_accuracy": 0.5151,
+        "accuracy": 0.8074,
+        "macro_pr_auc": 0.8173,
+        "macro_roc_auc": 0.4807,
+        "per_class_pr_auc": {
+          "other": 0.1672,
+          "hungry": 0.8173
+        },
+        "per_class": {
+          "other": {
+            "precision": 0.24,
+            "recall": 0.08,
+            "f1": 0.12,
+            "support": 75
+          },
+          "hungry": {
+            "precision": 0.8403,
+            "recall": 0.9503,
+            "f1": 0.8919,
+            "support": 382
+          }
+        },
+        "confusion_matrix": [
+          [
+            6,
+            69
+          ],
+          [
+            19,
+            363
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.5102,
+            "balanced_accuracy": 0.5182,
+            "accuracy": 0.8618
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.4873,
+            "balanced_accuracy": 0.5007,
+            "accuracy": 0.7253
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.8046,
+            "mean_confidence": 0.9579
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.8235,
+            "mean_confidence": 0.9778
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 1.0,
+          "abstained_count": 0,
+          "accepted_accuracy": 0.8074,
+          "accepted_macro_f1": 0.5059
+        }
+      },
+      "feature_set": "ast"
+    },
+    {
+      "task": "4class",
+      "model": "logreg",
+      "use_aug": true,
+      "tuned_threshold": 0.5,
+      "fold_macro_f1_mean": 0.2405,
+      "fold_macro_f1_std": 0.026,
+      "overall": {
+        "macro_f1": 0.2405,
+        "weighted_f1": 0.7503,
+        "balanced_accuracy": 0.2485,
+        "accuracy": 0.7965,
+        "macro_pr_auc": 0.2613,
+        "macro_roc_auc": 0.4577,
+        "per_class_pr_auc": {
+          "hungry": 0.8517,
+          "physical_distress": 0.1422,
+          "tired": 0.0359,
+          "burping": 0.0153
+        },
+        "per_class": {
+          "hungry": {
+            "precision": 0.838,
+            "recall": 0.9476,
+            "f1": 0.8894,
+            "support": 382
+          },
+          "physical_distress": {
+            "precision": 0.1667,
+            "recall": 0.0465,
+            "f1": 0.0727,
+            "support": 43
+          },
+          "tired": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 24
+          },
+          "burping": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            362,
+            7,
+            13,
+            0
+          ],
+          [
+            41,
+            2,
+            0,
+            0
+          ],
+          [
+            21,
+            3,
+            0,
+            0
+          ],
+          [
+            8,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.2448,
+            "balanced_accuracy": 0.2489,
+            "accuracy": 0.8327
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.2333,
+            "balanced_accuracy": 0.2478,
+            "accuracy": 0.7418
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.8098,
+            "mean_confidence": 0.9182
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.7206,
+            "mean_confidence": 0.9098
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.9781,
+          "abstained_count": 10,
+          "accepted_accuracy": 0.8009,
+          "accepted_macro_f1": 0.2232
+        }
+      },
+      "feature_set": "ast"
+    },
+    {
+      "task": "4class",
+      "model": "logreg",
+      "use_aug": false,
+      "tuned_threshold": 0.5,
+      "fold_macro_f1_mean": 0.2357,
+      "fold_macro_f1_std": 0.0207,
+      "overall": {
+        "macro_f1": 0.2357,
+        "weighted_f1": 0.7401,
+        "balanced_accuracy": 0.2426,
+        "accuracy": 0.7768,
+        "macro_pr_auc": 0.2527,
+        "macro_roc_auc": 0.4206,
+        "per_class_pr_auc": {
+          "hungry": 0.8353,
+          "physical_distress": 0.1256,
+          "tired": 0.0361,
+          "burping": 0.0136
+        },
+        "per_class": {
+          "hungry": {
+            "precision": 0.8365,
+            "recall": 0.9241,
+            "f1": 0.8781,
+            "support": 382
+          },
+          "physical_distress": {
+            "precision": 0.1053,
+            "recall": 0.0465,
+            "f1": 0.0645,
+            "support": 43
+          },
+          "tired": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 24
+          },
+          "burping": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            353,
+            15,
+            12,
+            2
+          ],
+          [
+            39,
+            2,
+            2,
+            0
+          ],
+          [
+            22,
+            2,
+            0,
+            0
+          ],
+          [
+            8,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.242,
+            "balanced_accuracy": 0.2457,
+            "accuracy": 0.8218
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.225,
+            "balanced_accuracy": 0.2373,
+            "accuracy": 0.7088
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.7841,
+            "mean_confidence": 0.9022
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.7353,
+            "mean_confidence": 0.884
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.9584,
+          "abstained_count": 19,
+          "accepted_accuracy": 0.7945,
+          "accepted_macro_f1": 0.2397
+        }
+      },
+      "feature_set": "ast"
+    },
+    {
+      "task": "4class",
+      "model": "svm_rbf",
+      "use_aug": true,
+      "tuned_threshold": 0.5,
+      "fold_macro_f1_mean": 0.227,
+      "fold_macro_f1_std": 0.0021,
+      "overall": {
+        "macro_f1": 0.227,
+        "weighted_f1": 0.759,
+        "balanced_accuracy": 0.2487,
+        "accuracy": 0.8315,
+        "macro_pr_auc": 0.2654,
+        "macro_roc_auc": 0.5082,
+        "per_class_pr_auc": {
+          "hungry": 0.8635,
+          "physical_distress": 0.1295,
+          "tired": 0.05,
+          "burping": 0.0186
+        },
+        "per_class": {
+          "hungry": {
+            "precision": 0.8352,
+            "recall": 0.9948,
+            "f1": 0.908,
+            "support": 382
+          },
+          "physical_distress": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 43
+          },
+          "tired": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 24
+          },
+          "burping": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            380,
+            1,
+            0,
+            1
+          ],
+          [
+            43,
+            0,
+            0,
+            0
+          ],
+          [
+            24,
+            0,
+            0,
+            0
+          ],
+          [
+            8,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.2325,
+            "balanced_accuracy": 0.249,
+            "accuracy": 0.8691
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.2183,
+            "balanced_accuracy": 0.2482,
+            "accuracy": 0.7747
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.8303,
+            "mean_confidence": 0.7876
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.8382,
+            "mean_confidence": 0.7802
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.9978,
+          "abstained_count": 1,
+          "accepted_accuracy": 0.8333,
+          "accepted_macro_f1": 0.2273
+        }
+      },
+      "feature_set": "ast"
+    },
+    {
+      "task": "4class",
+      "model": "svm_rbf",
+      "use_aug": false,
+      "tuned_threshold": 0.5,
+      "fold_macro_f1_mean": 0.2276,
+      "fold_macro_f1_std": 0.0024,
+      "overall": {
+        "macro_f1": 0.2277,
+        "weighted_f1": 0.7612,
+        "balanced_accuracy": 0.25,
+        "accuracy": 0.8359,
+        "macro_pr_auc": 0.2764,
+        "macro_roc_auc": 0.5275,
+        "per_class_pr_auc": {
+          "hungry": 0.843,
+          "physical_distress": 0.1252,
+          "tired": 0.0747,
+          "burping": 0.0625
+        },
+        "per_class": {
+          "hungry": {
+            "precision": 0.8359,
+            "recall": 1.0,
+            "f1": 0.9106,
+            "support": 382
+          },
+          "physical_distress": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 43
+          },
+          "tired": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 24
+          },
+          "burping": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            382,
+            0,
+            0,
+            0
+          ],
+          [
+            43,
+            0,
+            0,
+            0
+          ],
+          [
+            24,
+            0,
+            0,
+            0
+          ],
+          [
+            8,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.233,
+            "balanced_accuracy": 0.25,
+            "accuracy": 0.8727
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.2191,
+            "balanced_accuracy": 0.25,
+            "accuracy": 0.7802
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.8355,
+            "mean_confidence": 0.8362
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.8382,
+            "mean_confidence": 0.8434
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 1.0,
+          "abstained_count": 0,
+          "accepted_accuracy": 0.8359,
+          "accepted_macro_f1": 0.2277
+        }
+      },
+      "feature_set": "ast"
+    },
+    {
+      "task": "4class",
+      "model": "mlp",
+      "use_aug": true,
+      "tuned_threshold": 0.5,
+      "fold_macro_f1_mean": 0.2458,
+      "fold_macro_f1_std": 0.0208,
+      "overall": {
+        "macro_f1": 0.2454,
+        "weighted_f1": 0.7509,
+        "balanced_accuracy": 0.253,
+        "accuracy": 0.7943,
+        "macro_pr_auc": 0.2591,
+        "macro_roc_auc": 0.4675,
+        "per_class_pr_auc": {
+          "hungry": 0.8345,
+          "physical_distress": 0.1456,
+          "tired": 0.0401,
+          "burping": 0.0162
+        },
+        "per_class": {
+          "hungry": {
+            "precision": 0.8392,
+            "recall": 0.9424,
+            "f1": 0.8878,
+            "support": 382
+          },
+          "physical_distress": {
+            "precision": 0.1429,
+            "recall": 0.0698,
+            "f1": 0.0938,
+            "support": 43
+          },
+          "tired": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 24
+          },
+          "burping": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            360,
+            15,
+            7,
+            0
+          ],
+          [
+            40,
+            3,
+            0,
+            0
+          ],
+          [
+            21,
+            3,
+            0,
+            0
+          ],
+          [
+            8,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.2555,
+            "balanced_accuracy": 0.2581,
+            "accuracy": 0.8291
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.2313,
+            "balanced_accuracy": 0.2478,
+            "accuracy": 0.7418
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.8046,
+            "mean_confidence": 0.8993
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.7353,
+            "mean_confidence": 0.8797
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.965,
+          "abstained_count": 16,
+          "accepted_accuracy": 0.8073,
+          "accepted_macro_f1": 0.2337
+        }
+      },
+      "feature_set": "ast"
+    },
+    {
+      "task": "4class",
+      "model": "mlp",
+      "use_aug": false,
+      "tuned_threshold": 0.5,
+      "fold_macro_f1_mean": 0.2429,
+      "fold_macro_f1_std": 0.0411,
+      "overall": {
+        "macro_f1": 0.2582,
+        "weighted_f1": 0.697,
+        "balanced_accuracy": 0.2579,
+        "accuracy": 0.6761,
+        "macro_pr_auc": 0.2648,
+        "macro_roc_auc": 0.4687,
+        "per_class_pr_auc": {
+          "hungry": 0.8224,
+          "physical_distress": 0.1548,
+          "tired": 0.0656,
+          "burping": 0.0165
+        },
+        "per_class": {
+          "hungry": {
+            "precision": 0.8427,
+            "recall": 0.7853,
+            "f1": 0.813,
+            "support": 382
+          },
+          "physical_distress": {
+            "precision": 0.125,
+            "recall": 0.1628,
+            "f1": 0.1414,
+            "support": 43
+          },
+          "tired": {
+            "precision": 0.0741,
+            "recall": 0.0833,
+            "f1": 0.0784,
+            "support": 24
+          },
+          "burping": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            300,
+            45,
+            23,
+            14
+          ],
+          [
+            33,
+            7,
+            1,
+            2
+          ],
+          [
+            17,
+            3,
+            2,
+            2
+          ],
+          [
+            6,
+            1,
+            1,
+            0
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.2309,
+            "balanced_accuracy": 0.231,
+            "accuracy": 0.6982
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.2853,
+            "balanced_accuracy": 0.2815,
+            "accuracy": 0.6429
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.6812,
+            "mean_confidence": 0.7421
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.6471,
+            "mean_confidence": 0.8097
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.7768,
+          "abstained_count": 102,
+          "accepted_accuracy": 0.7127,
+          "accepted_macro_f1": 0.2785
+        }
+      },
+      "feature_set": "ast"
+    },
+    {
+      "task": "4class",
+      "model": "lightgbm",
+      "use_aug": true,
+      "tuned_threshold": 0.5,
+      "fold_macro_f1_mean": 0.2269,
+      "fold_macro_f1_std": 0.0027,
+      "overall": {
+        "macro_f1": 0.2269,
+        "weighted_f1": 0.7588,
+        "balanced_accuracy": 0.248,
+        "accuracy": 0.8293,
+        "macro_pr_auc": 0.2597,
+        "macro_roc_auc": 0.4589,
+        "per_class_pr_auc": {
+          "hungry": 0.8229,
+          "physical_distress": 0.1588,
+          "tired": 0.0427,
+          "burping": 0.0143
+        },
+        "per_class": {
+          "hungry": {
+            "precision": 0.8366,
+            "recall": 0.9921,
+            "f1": 0.9078,
+            "support": 382
+          },
+          "physical_distress": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 43
+          },
+          "tired": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 24
+          },
+          "burping": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            379,
+            1,
+            2,
+            0
+          ],
+          [
+            43,
+            0,
+            0,
+            0
+          ],
+          [
+            23,
+            1,
+            0,
+            0
+          ],
+          [
+            8,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.2325,
+            "balanced_accuracy": 0.249,
+            "accuracy": 0.8691
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.2181,
+            "balanced_accuracy": 0.2465,
+            "accuracy": 0.7692
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.8329,
+            "mean_confidence": 0.9825
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.8088,
+            "mean_confidence": 0.9758
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.9956,
+          "abstained_count": 2,
+          "accepted_accuracy": 0.8308,
+          "accepted_macro_f1": 0.2269
+        }
+      },
+      "feature_set": "ast"
+    },
+    {
+      "task": "4class",
+      "model": "lightgbm",
+      "use_aug": false,
+      "tuned_threshold": 0.5,
+      "fold_macro_f1_mean": 0.239,
+      "fold_macro_f1_std": 0.0229,
+      "overall": {
+        "macro_f1": 0.2387,
+        "weighted_f1": 0.766,
+        "balanced_accuracy": 0.2552,
+        "accuracy": 0.8359,
+        "macro_pr_auc": 0.2658,
+        "macro_roc_auc": 0.4813,
+        "per_class_pr_auc": {
+          "hungry": 0.8404,
+          "physical_distress": 0.1655,
+          "tired": 0.0422,
+          "burping": 0.0152
+        },
+        "per_class": {
+          "hungry": {
+            "precision": 0.8392,
+            "recall": 0.9974,
+            "f1": 0.9115,
+            "support": 382
+          },
+          "physical_distress": {
+            "precision": 0.3333,
+            "recall": 0.0233,
+            "f1": 0.0435,
+            "support": 43
+          },
+          "tired": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 24
+          },
+          "burping": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            381,
+            1,
+            0,
+            0
+          ],
+          [
+            42,
+            1,
+            0,
+            0
+          ],
+          [
+            23,
+            1,
+            0,
+            0
+          ],
+          [
+            8,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.2538,
+            "balanced_accuracy": 0.2603,
+            "accuracy": 0.8727
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.2198,
+            "balanced_accuracy": 0.25,
+            "accuracy": 0.7802
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.8355,
+            "mean_confidence": 0.9869
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.8382,
+            "mean_confidence": 0.9971
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.9956,
+          "abstained_count": 2,
+          "accepted_accuracy": 0.8374,
+          "accepted_macro_f1": 0.2281
+        }
+      },
+      "feature_set": "ast"
+    },
+    {
+      "task": "5class",
+      "model": "logreg",
+      "use_aug": true,
+      "tuned_threshold": 0.5,
+      "fold_macro_f1_mean": 0.178,
+      "fold_macro_f1_std": 0.0019,
+      "overall": {
+        "macro_f1": 0.178,
+        "weighted_f1": 0.7439,
+        "balanced_accuracy": 0.1906,
+        "accuracy": 0.7965,
+        "macro_pr_auc": 0.2084,
+        "macro_roc_auc": 0.4759,
+        "per_class_pr_auc": {
+          "hungry": 0.8506,
+          "discomfort": 0.0911,
+          "tired": 0.0369,
+          "belly_pain": 0.048,
+          "burping": 0.0155
+        },
+        "per_class": {
+          "hungry": {
+            "precision": 0.8349,
+            "recall": 0.9529,
+            "f1": 0.89,
+            "support": 382
+          },
+          "discomfort": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 27
+          },
+          "tired": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 24
+          },
+          "belly_pain": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 16
+          },
+          "burping": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            364,
+            6,
+            11,
+            1,
+            0
+          ],
+          [
+            27,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            22,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            15,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            8,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.182,
+            "balanced_accuracy": 0.19,
+            "accuracy": 0.8291
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.1716,
+            "balanced_accuracy": 0.1915,
+            "accuracy": 0.7473
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.8098,
+            "mean_confidence": 0.9171
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.7206,
+            "mean_confidence": 0.8948
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.9716,
+          "abstained_count": 13,
+          "accepted_accuracy": 0.8063,
+          "accepted_macro_f1": 0.1788
+        }
+      },
+      "feature_set": "ast"
+    },
+    {
+      "task": "5class",
+      "model": "logreg",
+      "use_aug": false,
+      "tuned_threshold": 0.5,
+      "fold_macro_f1_mean": 0.1927,
+      "fold_macro_f1_std": 0.0324,
+      "overall": {
+        "macro_f1": 0.1967,
+        "weighted_f1": 0.7446,
+        "balanced_accuracy": 0.2017,
+        "accuracy": 0.7856,
+        "macro_pr_auc": 0.2054,
+        "macro_roc_auc": 0.4502,
+        "per_class_pr_auc": {
+          "hungry": 0.836,
+          "discomfort": 0.0952,
+          "tired": 0.0367,
+          "belly_pain": 0.045,
+          "burping": 0.014
+        },
+        "per_class": {
+          "hungry": {
+            "precision": 0.838,
+            "recall": 0.9346,
+            "f1": 0.8837,
+            "support": 382
+          },
+          "discomfort": {
+            "precision": 0.1538,
+            "recall": 0.0741,
+            "f1": 0.1,
+            "support": 27
+          },
+          "tired": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 24
+          },
+          "belly_pain": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 16
+          },
+          "burping": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            357,
+            10,
+            12,
+            2,
+            1
+          ],
+          [
+            24,
+            2,
+            1,
+            0,
+            0
+          ],
+          [
+            22,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            15,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            8,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.182,
+            "balanced_accuracy": 0.1892,
+            "accuracy": 0.8255
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.2153,
+            "balanced_accuracy": 0.2195,
+            "accuracy": 0.7253
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.7918,
+            "mean_confidence": 0.8975
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.75,
+            "mean_confidence": 0.873
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.9475,
+          "abstained_count": 24,
+          "accepted_accuracy": 0.8083,
+          "accepted_macro_f1": 0.2042
+        }
+      },
+      "feature_set": "ast"
+    },
+    {
+      "task": "5class",
+      "model": "svm_rbf",
+      "use_aug": true,
+      "tuned_threshold": 0.5,
+      "fold_macro_f1_mean": 0.1821,
+      "fold_macro_f1_std": 0.0019,
+      "overall": {
+        "macro_f1": 0.1821,
+        "weighted_f1": 0.7612,
+        "balanced_accuracy": 0.2,
+        "accuracy": 0.8359,
+        "macro_pr_auc": 0.212,
+        "macro_roc_auc": 0.4724,
+        "per_class_pr_auc": {
+          "hungry": 0.839,
+          "discomfort": 0.1259,
+          "tired": 0.0464,
+          "belly_pain": 0.0343,
+          "burping": 0.0145
+        },
+        "per_class": {
+          "hungry": {
+            "precision": 0.8359,
+            "recall": 1.0,
+            "f1": 0.9106,
+            "support": 382
+          },
+          "discomfort": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 27
+          },
+          "tired": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 24
+          },
+          "belly_pain": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 16
+          },
+          "burping": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            382,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            27,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            24,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            16,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            8,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.1864,
+            "balanced_accuracy": 0.2,
+            "accuracy": 0.8727
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.1753,
+            "balanced_accuracy": 0.2,
+            "accuracy": 0.7802
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.8355,
+            "mean_confidence": 0.7521
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.8382,
+            "mean_confidence": 0.7525
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.9934,
+          "abstained_count": 3,
+          "accepted_accuracy": 0.8348,
+          "accepted_macro_f1": 0.182
+        }
+      },
+      "feature_set": "ast"
+    },
+    {
+      "task": "5class",
+      "model": "svm_rbf",
+      "use_aug": false,
+      "tuned_threshold": 0.5,
+      "fold_macro_f1_mean": 0.1821,
+      "fold_macro_f1_std": 0.0019,
+      "overall": {
+        "macro_f1": 0.1821,
+        "weighted_f1": 0.7612,
+        "balanced_accuracy": 0.2,
+        "accuracy": 0.8359,
+        "macro_pr_auc": 0.2247,
+        "macro_roc_auc": 0.5417,
+        "per_class_pr_auc": {
+          "hungry": 0.8516,
+          "discomfort": 0.1119,
+          "tired": 0.0941,
+          "belly_pain": 0.0305,
+          "burping": 0.0353
+        },
+        "per_class": {
+          "hungry": {
+            "precision": 0.8359,
+            "recall": 1.0,
+            "f1": 0.9106,
+            "support": 382
+          },
+          "discomfort": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 27
+          },
+          "tired": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 24
+          },
+          "belly_pain": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 16
+          },
+          "burping": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            382,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            27,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            24,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            16,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            8,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.1864,
+            "balanced_accuracy": 0.2,
+            "accuracy": 0.8727
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.1753,
+            "balanced_accuracy": 0.2,
+            "accuracy": 0.7802
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.8355,
+            "mean_confidence": 0.8392
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.8382,
+            "mean_confidence": 0.8509
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 1.0,
+          "abstained_count": 0,
+          "accepted_accuracy": 0.8359,
+          "accepted_macro_f1": 0.1821
+        }
+      },
+      "feature_set": "ast"
+    },
+    {
+      "task": "5class",
+      "model": "mlp",
+      "use_aug": true,
+      "tuned_threshold": 0.5,
+      "fold_macro_f1_mean": 0.1852,
+      "fold_macro_f1_std": 0.0159,
+      "overall": {
+        "macro_f1": 0.1878,
+        "weighted_f1": 0.749,
+        "balanced_accuracy": 0.1969,
+        "accuracy": 0.7943,
+        "macro_pr_auc": 0.2083,
+        "macro_roc_auc": 0.4838,
+        "per_class_pr_auc": {
+          "hungry": 0.8244,
+          "discomfort": 0.084,
+          "tired": 0.0434,
+          "belly_pain": 0.0712,
+          "burping": 0.0185
+        },
+        "per_class": {
+          "hungry": {
+            "precision": 0.8438,
+            "recall": 0.9476,
+            "f1": 0.8927,
+            "support": 382
+          },
+          "discomfort": {
+            "precision": 0.0625,
+            "recall": 0.037,
+            "f1": 0.0465,
+            "support": 27
+          },
+          "tired": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 24
+          },
+          "belly_pain": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 16
+          },
+          "burping": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            362,
+            12,
+            5,
+            3,
+            0
+          ],
+          [
+            24,
+            1,
+            2,
+            0,
+            0
+          ],
+          [
+            22,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            14,
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            7,
+            1,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.1967,
+            "balanced_accuracy": 0.2008,
+            "accuracy": 0.8255
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.1732,
+            "balanced_accuracy": 0.1915,
+            "accuracy": 0.7473
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.7969,
+            "mean_confidence": 0.8609
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.7794,
+            "mean_confidence": 0.882
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.9234,
+          "abstained_count": 35,
+          "accepted_accuracy": 0.8199,
+          "accepted_macro_f1": 0.1929
+        }
+      },
+      "feature_set": "ast"
+    },
+    {
+      "task": "5class",
+      "model": "mlp",
+      "use_aug": false,
+      "tuned_threshold": 0.5,
+      "fold_macro_f1_mean": 0.1854,
+      "fold_macro_f1_std": 0.0164,
+      "overall": {
+        "macro_f1": 0.1916,
+        "weighted_f1": 0.7303,
+        "balanced_accuracy": 0.1944,
+        "accuracy": 0.7549,
+        "macro_pr_auc": 0.2087,
+        "macro_roc_auc": 0.4569,
+        "per_class_pr_auc": {
+          "hungry": 0.8443,
+          "discomfort": 0.0771,
+          "tired": 0.0422,
+          "belly_pain": 0.0666,
+          "burping": 0.0131
+        },
+        "per_class": {
+          "hungry": {
+            "precision": 0.8386,
+            "recall": 0.8979,
+            "f1": 0.8673,
+            "support": 382
+          },
+          "discomfort": {
+            "precision": 0.1176,
+            "recall": 0.0741,
+            "f1": 0.0909,
+            "support": 27
+          },
+          "tired": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 24
+          },
+          "belly_pain": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 16
+          },
+          "burping": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            343,
+            13,
+            16,
+            7,
+            3
+          ],
+          [
+            25,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            22,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            11,
+            1,
+            2,
+            0,
+            2
+          ],
+          [
+            8,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.1776,
+            "balanced_accuracy": 0.1817,
+            "accuracy": 0.7927
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.2048,
+            "balanced_accuracy": 0.2124,
+            "accuracy": 0.6978
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.7609,
+            "mean_confidence": 0.8174
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.7206,
+            "mean_confidence": 0.859
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.8928,
+          "abstained_count": 49,
+          "accepted_accuracy": 0.7917,
+          "accepted_macro_f1": 0.1886
+        }
+      },
+      "feature_set": "ast"
+    },
+    {
+      "task": "5class",
+      "model": "lightgbm",
+      "use_aug": true,
+      "tuned_threshold": 0.5,
+      "fold_macro_f1_mean": 0.1818,
+      "fold_macro_f1_std": 0.0025,
+      "overall": {
+        "macro_f1": 0.1818,
+        "weighted_f1": 0.7599,
+        "balanced_accuracy": 0.199,
+        "accuracy": 0.8315,
+        "macro_pr_auc": 0.2062,
+        "macro_roc_auc": 0.4492,
+        "per_class_pr_auc": {
+          "hungry": 0.8298,
+          "discomfort": 0.1147,
+          "tired": 0.042,
+          "belly_pain": 0.0314,
+          "burping": 0.0133
+        },
+        "per_class": {
+          "hungry": {
+            "precision": 0.837,
+            "recall": 0.9948,
+            "f1": 0.9091,
+            "support": 382
+          },
+          "discomfort": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 27
+          },
+          "tired": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 24
+          },
+          "belly_pain": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 16
+          },
+          "burping": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            380,
+            0,
+            2,
+            0,
+            0
+          ],
+          [
+            27,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            23,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            16,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            8,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.1864,
+            "balanced_accuracy": 0.2,
+            "accuracy": 0.8727
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.1745,
+            "balanced_accuracy": 0.1972,
+            "accuracy": 0.7692
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.8355,
+            "mean_confidence": 0.9905
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.8088,
+            "mean_confidence": 0.9755
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.9956,
+          "abstained_count": 2,
+          "accepted_accuracy": 0.833,
+          "accepted_macro_f1": 0.182
+        }
+      },
+      "feature_set": "ast"
+    },
+    {
+      "task": "5class",
+      "model": "lightgbm",
+      "use_aug": false,
+      "tuned_threshold": 0.5,
+      "fold_macro_f1_mean": 0.1818,
+      "fold_macro_f1_std": 0.0023,
+      "overall": {
+        "macro_f1": 0.1819,
+        "weighted_f1": 0.7601,
+        "balanced_accuracy": 0.1995,
+        "accuracy": 0.8337,
+        "macro_pr_auc": 0.2367,
+        "macro_roc_auc": 0.5236,
+        "per_class_pr_auc": {
+          "hungry": 0.8563,
+          "discomfort": 0.2183,
+          "tired": 0.0416,
+          "belly_pain": 0.0527,
+          "burping": 0.0146
+        },
+        "per_class": {
+          "hungry": {
+            "precision": 0.8355,
+            "recall": 0.9974,
+            "f1": 0.9093,
+            "support": 382
+          },
+          "discomfort": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 27
+          },
+          "tired": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 24
+          },
+          "belly_pain": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 16
+          },
+          "burping": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            381,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            27,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            24,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            16,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            8,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.1864,
+            "balanced_accuracy": 0.2,
+            "accuracy": 0.8727
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.1746,
+            "balanced_accuracy": 0.1986,
+            "accuracy": 0.7747
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.8329,
+            "mean_confidence": 0.9853
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.8382,
+            "mean_confidence": 0.9974
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.9978,
+          "abstained_count": 1,
+          "accepted_accuracy": 0.8355,
+          "accepted_macro_f1": 0.1821
+        }
+      },
+      "feature_set": "ast"
+    },
+    {
+      "task": "binary",
+      "model": "logreg",
+      "use_aug": true,
+      "tuned_threshold": 0.575,
+      "fold_macro_f1_mean": 0.5022,
+      "fold_macro_f1_std": 0.0391,
+      "overall": {
+        "macro_f1": 0.52,
+        "weighted_f1": 0.7359,
+        "balanced_accuracy": 0.5202,
+        "accuracy": 0.7352,
+        "macro_pr_auc": 0.8441,
+        "macro_roc_auc": 0.5348,
+        "per_class_pr_auc": {
+          "other": 0.1918,
+          "hungry": 0.8441
+        },
+        "per_class": {
+          "other": {
+            "precision": 0.1974,
+            "recall": 0.2,
+            "f1": 0.1987,
+            "support": 75
+          },
+          "hungry": {
+            "precision": 0.8425,
+            "recall": 0.8403,
+            "f1": 0.8414,
+            "support": 382
+          }
+        },
+        "confusion_matrix": [
+          [
+            15,
+            60
+          ],
+          [
+            61,
+            321
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.4743,
+            "balanced_accuracy": 0.4735,
+            "accuracy": 0.72
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.5829,
+            "balanced_accuracy": 0.5757,
+            "accuracy": 0.7582
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.7301,
+            "mean_confidence": 0.8937
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.7647,
+            "mean_confidence": 0.9137
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.9825,
+          "abstained_count": 8,
+          "accepted_accuracy": 0.7461,
+          "accepted_macro_f1": 0.5232
+        }
+      },
+      "feature_set": "wav2vec2"
+    },
+    {
+      "task": "binary",
+      "model": "logreg",
+      "use_aug": false,
+      "tuned_threshold": 0.675,
+      "fold_macro_f1_mean": 0.4701,
+      "fold_macro_f1_std": 0.0339,
+      "overall": {
+        "macro_f1": 0.5041,
+        "weighted_f1": 0.7148,
+        "balanced_accuracy": 0.5059,
+        "accuracy": 0.7024,
+        "macro_pr_auc": 0.8329,
+        "macro_roc_auc": 0.4984,
+        "per_class_pr_auc": {
+          "other": 0.1836,
+          "hungry": 0.8329
+        },
+        "per_class": {
+          "other": {
+            "precision": 0.172,
+            "recall": 0.2133,
+            "f1": 0.1905,
+            "support": 75
+          },
+          "hungry": {
+            "precision": 0.8379,
+            "recall": 0.7984,
+            "f1": 0.8177,
+            "support": 382
+          }
+        },
+        "confusion_matrix": [
+          [
+            16,
+            59
+          ],
+          [
+            77,
+            305
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.4806,
+            "balanced_accuracy": 0.4854,
+            "accuracy": 0.6982
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.5363,
+            "balanced_accuracy": 0.535,
+            "accuracy": 0.7088
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.6967,
+            "mean_confidence": 0.8913
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.7353,
+            "mean_confidence": 0.9281
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.9606,
+          "abstained_count": 18,
+          "accepted_accuracy": 0.7289,
+          "accepted_macro_f1": 0.5191
+        }
+      },
+      "feature_set": "wav2vec2"
+    },
+    {
+      "task": "binary",
+      "model": "svm_rbf",
+      "use_aug": true,
+      "tuned_threshold": 0.65,
+      "fold_macro_f1_mean": 0.5254,
+      "fold_macro_f1_std": 0.0639,
+      "overall": {
+        "macro_f1": 0.5435,
+        "weighted_f1": 0.7522,
+        "balanced_accuracy": 0.5427,
+        "accuracy": 0.7549,
+        "macro_pr_auc": 0.84,
+        "macro_roc_auc": 0.5226,
+        "per_class_pr_auc": {
+          "other": 0.1898,
+          "hungry": 0.84
+        },
+        "per_class": {
+          "other": {
+            "precision": 0.2394,
+            "recall": 0.2267,
+            "f1": 0.2329,
+            "support": 75
+          },
+          "hungry": {
+            "precision": 0.8497,
+            "recall": 0.8586,
+            "f1": 0.8542,
+            "support": 382
+          }
+        },
+        "confusion_matrix": [
+          [
+            17,
+            58
+          ],
+          [
+            54,
+            328
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.5027,
+            "balanced_accuracy": 0.5045,
+            "accuracy": 0.7527
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.5928,
+            "balanced_accuracy": 0.5847,
+            "accuracy": 0.7582
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.7635,
+            "mean_confidence": 0.8207
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.7059,
+            "mean_confidence": 0.8147
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.9562,
+          "abstained_count": 20,
+          "accepted_accuracy": 0.7826,
+          "accepted_macro_f1": 0.5506
+        }
+      },
+      "feature_set": "wav2vec2"
+    },
+    {
+      "task": "binary",
+      "model": "svm_rbf",
+      "use_aug": false,
+      "tuned_threshold": 0.825,
+      "fold_macro_f1_mean": 0.4553,
+      "fold_macro_f1_std": 0.0047,
+      "overall": {
+        "macro_f1": 0.49,
+        "weighted_f1": 0.7359,
+        "balanced_accuracy": 0.4931,
+        "accuracy": 0.7527,
+        "macro_pr_auc": 0.8227,
+        "macro_roc_auc": 0.4582,
+        "per_class_pr_auc": {
+          "other": 0.1588,
+          "hungry": 0.8227
+        },
+        "per_class": {
+          "other": {
+            "precision": 0.1481,
+            "recall": 0.1067,
+            "f1": 0.124,
+            "support": 75
+          },
+          "hungry": {
+            "precision": 0.8337,
+            "recall": 0.8796,
+            "f1": 0.8561,
+            "support": 382
+          }
+        },
+        "confusion_matrix": [
+          [
+            8,
+            67
+          ],
+          [
+            46,
+            336
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.4535,
+            "balanced_accuracy": 0.4515,
+            "accuracy": 0.7455
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.5395,
+            "balanced_accuracy": 0.5433,
+            "accuracy": 0.7637
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.7455,
+            "mean_confidence": 0.8364
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.7941,
+            "mean_confidence": 0.8433
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 1.0,
+          "abstained_count": 0,
+          "accepted_accuracy": 0.7527,
+          "accepted_macro_f1": 0.49
+        }
+      },
+      "feature_set": "wav2vec2"
+    },
+    {
+      "task": "binary",
+      "model": "mlp",
+      "use_aug": true,
+      "tuned_threshold": 0.7,
+      "fold_macro_f1_mean": 0.4999,
+      "fold_macro_f1_std": 0.0461,
+      "overall": {
+        "macro_f1": 0.526,
+        "weighted_f1": 0.7273,
+        "balanced_accuracy": 0.5298,
+        "accuracy": 0.7155,
+        "macro_pr_auc": 0.8243,
+        "macro_roc_auc": 0.5084,
+        "per_class_pr_auc": {
+          "other": 0.169,
+          "hungry": 0.8243
+        },
+        "per_class": {
+          "other": {
+            "precision": 0.2043,
+            "recall": 0.2533,
+            "f1": 0.2262,
+            "support": 75
+          },
+          "hungry": {
+            "precision": 0.8462,
+            "recall": 0.8063,
+            "f1": 0.8257,
+            "support": 382
+          }
+        },
+        "confusion_matrix": [
+          [
+            19,
+            56
+          ],
+          [
+            74,
+            308
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.4661,
+            "balanced_accuracy": 0.467,
+            "accuracy": 0.6873
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.6109,
+            "balanced_accuracy": 0.6026,
+            "accuracy": 0.7582
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.7224,
+            "mean_confidence": 0.885
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.6765,
+            "mean_confidence": 0.8943
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.9606,
+          "abstained_count": 18,
+          "accepted_accuracy": 0.738,
+          "accepted_macro_f1": 0.5302
+        }
+      },
+      "feature_set": "wav2vec2"
+    },
+    {
+      "task": "binary",
+      "model": "mlp",
+      "use_aug": false,
+      "tuned_threshold": 0.225,
+      "fold_macro_f1_mean": 0.4505,
+      "fold_macro_f1_std": 0.0253,
+      "overall": {
+        "macro_f1": 0.4927,
+        "weighted_f1": 0.7283,
+        "balanced_accuracy": 0.4934,
+        "accuracy": 0.7352,
+        "macro_pr_auc": 0.8089,
+        "macro_roc_auc": 0.4698,
+        "per_class_pr_auc": {
+          "other": 0.1517,
+          "hungry": 0.8089
+        },
+        "per_class": {
+          "other": {
+            "precision": 0.1515,
+            "recall": 0.1333,
+            "f1": 0.1418,
+            "support": 75
+          },
+          "hungry": {
+            "precision": 0.8338,
+            "recall": 0.8534,
+            "f1": 0.8435,
+            "support": 382
+          }
+        },
+        "confusion_matrix": [
+          [
+            10,
+            65
+          ],
+          [
+            56,
+            326
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.5243,
+            "balanced_accuracy": 0.5271,
+            "accuracy": 0.7709
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.4502,
+            "balanced_accuracy": 0.4636,
+            "accuracy": 0.6813
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.7481,
+            "mean_confidence": 0.7621
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.6618,
+            "mean_confidence": 0.8219
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.9365,
+          "abstained_count": 29,
+          "accepted_accuracy": 0.7266,
+          "accepted_macro_f1": 0.4916
+        }
+      },
+      "feature_set": "wav2vec2"
+    },
+    {
+      "task": "binary",
+      "model": "lightgbm",
+      "use_aug": true,
+      "tuned_threshold": 0.675,
+      "fold_macro_f1_mean": 0.4721,
+      "fold_macro_f1_std": 0.0483,
+      "overall": {
+        "macro_f1": 0.5055,
+        "weighted_f1": 0.7476,
+        "balanced_accuracy": 0.5076,
+        "accuracy": 0.7681,
+        "macro_pr_auc": 0.8127,
+        "macro_roc_auc": 0.4495,
+        "per_class_pr_auc": {
+          "other": 0.149,
+          "hungry": 0.8127
+        },
+        "per_class": {
+          "other": {
+            "precision": 0.1837,
+            "recall": 0.12,
+            "f1": 0.1452,
+            "support": 75
+          },
+          "hungry": {
+            "precision": 0.8382,
+            "recall": 0.8953,
+            "f1": 0.8658,
+            "support": 382
+          }
+        },
+        "confusion_matrix": [
+          [
+            9,
+            66
+          ],
+          [
+            40,
+            342
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.4966,
+            "balanced_accuracy": 0.4967,
+            "accuracy": 0.7818
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.5146,
+            "balanced_accuracy": 0.5238,
+            "accuracy": 0.7473
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.7763,
+            "mean_confidence": 0.9219
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.7206,
+            "mean_confidence": 0.9296
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.9803,
+          "abstained_count": 9,
+          "accepted_accuracy": 0.7812,
+          "accepted_macro_f1": 0.5075
+        }
+      },
+      "feature_set": "wav2vec2"
+    },
+    {
+      "task": "binary",
+      "model": "lightgbm",
+      "use_aug": false,
+      "tuned_threshold": 0.625,
+      "fold_macro_f1_mean": 0.4494,
+      "fold_macro_f1_std": 0.0028,
+      "overall": {
+        "macro_f1": 0.4691,
+        "weighted_f1": 0.7547,
+        "balanced_accuracy": 0.495,
+        "accuracy": 0.8096,
+        "macro_pr_auc": 0.8039,
+        "macro_roc_auc": 0.4302,
+        "per_class_pr_auc": {
+          "other": 0.1411,
+          "hungry": 0.8039
+        },
+        "per_class": {
+          "other": {
+            "precision": 0.125,
+            "recall": 0.0267,
+            "f1": 0.044,
+            "support": 75
+          },
+          "hungry": {
+            "precision": 0.8345,
+            "recall": 0.9634,
+            "f1": 0.8943,
+            "support": 382
+          }
+        },
+        "confusion_matrix": [
+          [
+            2,
+            73
+          ],
+          [
+            14,
+            368
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.4554,
+            "balanced_accuracy": 0.4792,
+            "accuracy": 0.8364
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.4774,
+            "balanced_accuracy": 0.5109,
+            "accuracy": 0.7692
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.8123,
+            "mean_confidence": 0.955
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.7941,
+            "mean_confidence": 0.9679
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.9978,
+          "abstained_count": 1,
+          "accepted_accuracy": 0.8114,
+          "accepted_macro_f1": 0.4699
+        }
+      },
+      "feature_set": "wav2vec2"
+    },
+    {
+      "task": "4class",
+      "model": "logreg",
+      "use_aug": true,
+      "tuned_threshold": 0.5,
+      "fold_macro_f1_mean": 0.2617,
+      "fold_macro_f1_std": 0.0517,
+      "overall": {
+        "macro_f1": 0.2643,
+        "weighted_f1": 0.7424,
+        "balanced_accuracy": 0.2646,
+        "accuracy": 0.7659,
+        "macro_pr_auc": 0.2674,
+        "macro_roc_auc": 0.4649,
+        "per_class_pr_auc": {
+          "hungry": 0.8465,
+          "physical_distress": 0.1498,
+          "tired": 0.0615,
+          "burping": 0.0118
+        },
+        "per_class": {
+          "hungry": {
+            "precision": 0.8411,
+            "recall": 0.9005,
+            "f1": 0.8698,
+            "support": 382
+          },
+          "physical_distress": {
+            "precision": 0.1562,
+            "recall": 0.1163,
+            "f1": 0.1333,
+            "support": 43
+          },
+          "tired": {
+            "precision": 0.0769,
+            "recall": 0.0417,
+            "f1": 0.0541,
+            "support": 24
+          },
+          "burping": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            344,
+            26,
+            9,
+            3
+          ],
+          [
+            35,
+            5,
+            3,
+            0
+          ],
+          [
+            23,
+            0,
+            1,
+            0
+          ],
+          [
+            7,
+            1,
+            0,
+            0
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.2385,
+            "balanced_accuracy": 0.2404,
+            "accuracy": 0.7673
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.2976,
+            "balanced_accuracy": 0.2926,
+            "accuracy": 0.7637
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.7635,
+            "mean_confidence": 0.8915
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.7794,
+            "mean_confidence": 0.9075
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.9475,
+          "abstained_count": 24,
+          "accepted_accuracy": 0.7829,
+          "accepted_macro_f1": 0.2733
+        }
+      },
+      "feature_set": "wav2vec2"
+    },
+    {
+      "task": "4class",
+      "model": "logreg",
+      "use_aug": false,
+      "tuned_threshold": 0.5,
+      "fold_macro_f1_mean": 0.2572,
+      "fold_macro_f1_std": 0.0426,
+      "overall": {
+        "macro_f1": 0.2606,
+        "weighted_f1": 0.742,
+        "balanced_accuracy": 0.2614,
+        "accuracy": 0.7724,
+        "macro_pr_auc": 0.2699,
+        "macro_roc_auc": 0.452,
+        "per_class_pr_auc": {
+          "hungry": 0.8249,
+          "physical_distress": 0.1503,
+          "tired": 0.0918,
+          "burping": 0.0125
+        },
+        "per_class": {
+          "hungry": {
+            "precision": 0.8345,
+            "recall": 0.911,
+            "f1": 0.8711,
+            "support": 382
+          },
+          "physical_distress": {
+            "precision": 0.1538,
+            "recall": 0.093,
+            "f1": 0.1159,
+            "support": 43
+          },
+          "tired": {
+            "precision": 0.0833,
+            "recall": 0.0417,
+            "f1": 0.0556,
+            "support": 24
+          },
+          "burping": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            348,
+            21,
+            11,
+            2
+          ],
+          [
+            39,
+            4,
+            0,
+            0
+          ],
+          [
+            22,
+            1,
+            1,
+            0
+          ],
+          [
+            8,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.2334,
+            "balanced_accuracy": 0.2364,
+            "accuracy": 0.7891
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.2924,
+            "balanced_accuracy": 0.2873,
+            "accuracy": 0.7473
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.7712,
+            "mean_confidence": 0.8886
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.7794,
+            "mean_confidence": 0.9094
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.9497,
+          "abstained_count": 23,
+          "accepted_accuracy": 0.7834,
+          "accepted_macro_f1": 0.2666
+        }
+      },
+      "feature_set": "wav2vec2"
+    },
+    {
+      "task": "4class",
+      "model": "svm_rbf",
+      "use_aug": true,
+      "tuned_threshold": 0.5,
+      "fold_macro_f1_mean": 0.2343,
+      "fold_macro_f1_std": 0.0166,
+      "overall": {
+        "macro_f1": 0.2351,
+        "weighted_f1": 0.7591,
+        "balanced_accuracy": 0.2493,
+        "accuracy": 0.8162,
+        "macro_pr_auc": 0.2556,
+        "macro_roc_auc": 0.4819,
+        "per_class_pr_auc": {
+          "hungry": 0.8413,
+          "physical_distress": 0.11,
+          "tired": 0.0569,
+          "burping": 0.0144
+        },
+        "per_class": {
+          "hungry": {
+            "precision": 0.8435,
+            "recall": 0.9738,
+            "f1": 0.904,
+            "support": 382
+          },
+          "physical_distress": {
+            "precision": 0.0833,
+            "recall": 0.0233,
+            "f1": 0.0364,
+            "support": 43
+          },
+          "tired": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 24
+          },
+          "burping": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            372,
+            10,
+            0,
+            0
+          ],
+          [
+            38,
+            1,
+            4,
+            0
+          ],
+          [
+            24,
+            0,
+            0,
+            0
+          ],
+          [
+            7,
+            1,
+            0,
+            0
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.2464,
+            "balanced_accuracy": 0.2541,
+            "accuracy": 0.8509
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.2192,
+            "balanced_accuracy": 0.2447,
+            "accuracy": 0.7637
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.8175,
+            "mean_confidence": 0.7458
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.8088,
+            "mean_confidence": 0.7527
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.9978,
+          "abstained_count": 1,
+          "accepted_accuracy": 0.8158,
+          "accepted_macro_f1": 0.235
+        }
+      },
+      "feature_set": "wav2vec2"
+    },
+    {
+      "task": "4class",
+      "model": "svm_rbf",
+      "use_aug": false,
+      "tuned_threshold": 0.5,
+      "fold_macro_f1_mean": 0.2276,
+      "fold_macro_f1_std": 0.0024,
+      "overall": {
+        "macro_f1": 0.2277,
+        "weighted_f1": 0.7612,
+        "balanced_accuracy": 0.25,
+        "accuracy": 0.8359,
+        "macro_pr_auc": 0.2617,
+        "macro_roc_auc": 0.5271,
+        "per_class_pr_auc": {
+          "hungry": 0.8253,
+          "physical_distress": 0.0749,
+          "tired": 0.0795,
+          "burping": 0.0668
+        },
+        "per_class": {
+          "hungry": {
+            "precision": 0.8359,
+            "recall": 1.0,
+            "f1": 0.9106,
+            "support": 382
+          },
+          "physical_distress": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 43
+          },
+          "tired": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 24
+          },
+          "burping": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            382,
+            0,
+            0,
+            0
+          ],
+          [
+            43,
+            0,
+            0,
+            0
+          ],
+          [
+            24,
+            0,
+            0,
+            0
+          ],
+          [
+            8,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.233,
+            "balanced_accuracy": 0.25,
+            "accuracy": 0.8727
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.2191,
+            "balanced_accuracy": 0.25,
+            "accuracy": 0.7802
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.8355,
+            "mean_confidence": 0.8362
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.8382,
+            "mean_confidence": 0.8447
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 1.0,
+          "abstained_count": 0,
+          "accepted_accuracy": 0.8359,
+          "accepted_macro_f1": 0.2277
+        }
+      },
+      "feature_set": "wav2vec2"
+    },
+    {
+      "task": "4class",
+      "model": "mlp",
+      "use_aug": true,
+      "tuned_threshold": 0.5,
+      "fold_macro_f1_mean": 0.2608,
+      "fold_macro_f1_std": 0.0511,
+      "overall": {
+        "macro_f1": 0.2624,
+        "weighted_f1": 0.7397,
+        "balanced_accuracy": 0.2613,
+        "accuracy": 0.7549,
+        "macro_pr_auc": 0.2675,
+        "macro_roc_auc": 0.4677,
+        "per_class_pr_auc": {
+          "hungry": 0.832,
+          "physical_distress": 0.1429,
+          "tired": 0.0825,
+          "burping": 0.0126
+        },
+        "per_class": {
+          "hungry": {
+            "precision": 0.8475,
+            "recall": 0.8874,
+            "f1": 0.867,
+            "support": 382
+          },
+          "physical_distress": {
+            "precision": 0.1471,
+            "recall": 0.1163,
+            "f1": 0.1299,
+            "support": 43
+          },
+          "tired": {
+            "precision": 0.0714,
+            "recall": 0.0417,
+            "f1": 0.0526,
+            "support": 24
+          },
+          "burping": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            339,
+            26,
+            8,
+            9
+          ],
+          [
+            35,
+            5,
+            3,
+            0
+          ],
+          [
+            21,
+            2,
+            1,
+            0
+          ],
+          [
+            5,
+            1,
+            2,
+            0
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.2368,
+            "balanced_accuracy": 0.2373,
+            "accuracy": 0.7564
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.2959,
+            "balanced_accuracy": 0.2891,
+            "accuracy": 0.7527
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.7686,
+            "mean_confidence": 0.8729
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.6765,
+            "mean_confidence": 0.8425
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.9322,
+          "abstained_count": 31,
+          "accepted_accuracy": 0.7793,
+          "accepted_macro_f1": 0.2671
+        }
+      },
+      "feature_set": "wav2vec2"
+    },
+    {
+      "task": "4class",
+      "model": "mlp",
+      "use_aug": false,
+      "tuned_threshold": 0.5,
+      "fold_macro_f1_mean": 0.2713,
+      "fold_macro_f1_std": 0.0598,
+      "overall": {
+        "macro_f1": 0.2727,
+        "weighted_f1": 0.7552,
+        "balanced_accuracy": 0.2718,
+        "accuracy": 0.7899,
+        "macro_pr_auc": 0.2757,
+        "macro_roc_auc": 0.4688,
+        "per_class_pr_auc": {
+          "hungry": 0.8213,
+          "physical_distress": 0.1654,
+          "tired": 0.1013,
+          "burping": 0.0147
+        },
+        "per_class": {
+          "hungry": {
+            "precision": 0.8412,
+            "recall": 0.9293,
+            "f1": 0.8831,
+            "support": 382
+          },
+          "physical_distress": {
+            "precision": 0.2,
+            "recall": 0.1163,
+            "f1": 0.1471,
+            "support": 43
+          },
+          "tired": {
+            "precision": 0.1111,
+            "recall": 0.0417,
+            "f1": 0.0606,
+            "support": 24
+          },
+          "burping": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            355,
+            18,
+            8,
+            1
+          ],
+          [
+            38,
+            5,
+            0,
+            0
+          ],
+          [
+            21,
+            2,
+            1,
+            0
+          ],
+          [
+            8,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.2479,
+            "balanced_accuracy": 0.2509,
+            "accuracy": 0.8036
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.3015,
+            "balanced_accuracy": 0.2944,
+            "accuracy": 0.7692
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.7892,
+            "mean_confidence": 0.8959
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.7941,
+            "mean_confidence": 0.8681
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.965,
+          "abstained_count": 16,
+          "accepted_accuracy": 0.805,
+          "accepted_macro_f1": 0.2803
+        }
+      },
+      "feature_set": "wav2vec2"
+    },
+    {
+      "task": "4class",
+      "model": "lightgbm",
+      "use_aug": true,
+      "tuned_threshold": 0.5,
+      "fold_macro_f1_mean": 0.2428,
+      "fold_macro_f1_std": 0.036,
+      "overall": {
+        "macro_f1": 0.2457,
+        "weighted_f1": 0.7634,
+        "balanced_accuracy": 0.2564,
+        "accuracy": 0.8228,
+        "macro_pr_auc": 0.2455,
+        "macro_roc_auc": 0.4098,
+        "per_class_pr_auc": {
+          "hungry": 0.82,
+          "physical_distress": 0.1092,
+          "tired": 0.04,
+          "burping": 0.0129
+        },
+        "per_class": {
+          "hungry": {
+            "precision": 0.8404,
+            "recall": 0.9791,
+            "f1": 0.9045,
+            "support": 382
+          },
+          "physical_distress": {
+            "precision": 0.25,
+            "recall": 0.0465,
+            "f1": 0.0784,
+            "support": 43
+          },
+          "tired": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 24
+          },
+          "burping": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            374,
+            6,
+            1,
+            1
+          ],
+          [
+            40,
+            2,
+            0,
+            1
+          ],
+          [
+            23,
+            0,
+            0,
+            1
+          ],
+          [
+            8,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.2717,
+            "balanced_accuracy": 0.2696,
+            "accuracy": 0.8691
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.2147,
+            "balanced_accuracy": 0.2412,
+            "accuracy": 0.7527
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.8252,
+            "mean_confidence": 0.9605
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.8088,
+            "mean_confidence": 0.9559
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.9803,
+          "abstained_count": 9,
+          "accepted_accuracy": 0.8237,
+          "accepted_macro_f1": 0.2367
+        }
+      },
+      "feature_set": "wav2vec2"
+    },
+    {
+      "task": "4class",
+      "model": "lightgbm",
+      "use_aug": false,
+      "tuned_threshold": 0.5,
+      "fold_macro_f1_mean": 0.2382,
+      "fold_macro_f1_std": 0.0205,
+      "overall": {
+        "macro_f1": 0.2393,
+        "weighted_f1": 0.7672,
+        "balanced_accuracy": 0.2558,
+        "accuracy": 0.8381,
+        "macro_pr_auc": 0.2559,
+        "macro_roc_auc": 0.4825,
+        "per_class_pr_auc": {
+          "hungry": 0.8211,
+          "physical_distress": 0.137,
+          "tired": 0.042,
+          "burping": 0.0235
+        },
+        "per_class": {
+          "hungry": {
+            "precision": 0.8396,
+            "recall": 1.0,
+            "f1": 0.9128,
+            "support": 382
+          },
+          "physical_distress": {
+            "precision": 0.5,
+            "recall": 0.0233,
+            "f1": 0.0444,
+            "support": 43
+          },
+          "tired": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 24
+          },
+          "burping": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            382,
+            0,
+            0,
+            0
+          ],
+          [
+            42,
+            1,
+            0,
+            0
+          ],
+          [
+            23,
+            1,
+            0,
+            0
+          ],
+          [
+            8,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.2548,
+            "balanced_accuracy": 0.2614,
+            "accuracy": 0.8764
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.2191,
+            "balanced_accuracy": 0.25,
+            "accuracy": 0.7802
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.838,
+            "mean_confidence": 0.9891
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.8382,
+            "mean_confidence": 0.9846
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 1.0,
+          "abstained_count": 0,
+          "accepted_accuracy": 0.8381,
+          "accepted_macro_f1": 0.2393
+        }
+      },
+      "feature_set": "wav2vec2"
+    },
+    {
+      "task": "5class",
+      "model": "logreg",
+      "use_aug": true,
+      "tuned_threshold": 0.5,
+      "fold_macro_f1_mean": 0.2043,
+      "fold_macro_f1_std": 0.0416,
+      "overall": {
+        "macro_f1": 0.2116,
+        "weighted_f1": 0.7408,
+        "balanced_accuracy": 0.2133,
+        "accuracy": 0.7724,
+        "macro_pr_auc": 0.2147,
+        "macro_roc_auc": 0.4987,
+        "per_class_pr_auc": {
+          "hungry": 0.8493,
+          "discomfort": 0.1015,
+          "tired": 0.0631,
+          "belly_pain": 0.0477,
+          "burping": 0.012
+        },
+        "per_class": {
+          "hungry": {
+            "precision": 0.8369,
+            "recall": 0.9136,
+            "f1": 0.8736,
+            "support": 382
+          },
+          "discomfort": {
+            "precision": 0.1579,
+            "recall": 0.1111,
+            "f1": 0.1304,
+            "support": 27
+          },
+          "tired": {
+            "precision": 0.0769,
+            "recall": 0.0417,
+            "f1": 0.0541,
+            "support": 24
+          },
+          "belly_pain": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 16
+          },
+          "burping": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            349,
+            16,
+            9,
+            4,
+            4
+          ],
+          [
+            24,
+            3,
+            0,
+            0,
+            0
+          ],
+          [
+            23,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            13,
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            8,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.1892,
+            "balanced_accuracy": 0.1917,
+            "accuracy": 0.7855
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.244,
+            "balanced_accuracy": 0.2405,
+            "accuracy": 0.7527
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.7712,
+            "mean_confidence": 0.8845
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.7794,
+            "mean_confidence": 0.8971
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.9453,
+          "abstained_count": 25,
+          "accepted_accuracy": 0.7847,
+          "accepted_macro_f1": 0.2081
+        }
+      },
+      "feature_set": "wav2vec2"
+    },
+    {
+      "task": "5class",
+      "model": "logreg",
+      "use_aug": false,
+      "tuned_threshold": 0.5,
+      "fold_macro_f1_mean": 0.1936,
+      "fold_macro_f1_std": 0.04,
+      "overall": {
+        "macro_f1": 0.195,
+        "weighted_f1": 0.7361,
+        "balanced_accuracy": 0.199,
+        "accuracy": 0.7702,
+        "macro_pr_auc": 0.2117,
+        "macro_roc_auc": 0.477,
+        "per_class_pr_auc": {
+          "hungry": 0.8286,
+          "discomfort": 0.0896,
+          "tired": 0.0909,
+          "belly_pain": 0.0368,
+          "burping": 0.0126
+        },
+        "per_class": {
+          "hungry": {
+            "precision": 0.8353,
+            "recall": 0.9162,
+            "f1": 0.8739,
+            "support": 382
+          },
+          "discomfort": {
+            "precision": 0.0588,
+            "recall": 0.037,
+            "f1": 0.0455,
+            "support": 27
+          },
+          "tired": {
+            "precision": 0.0833,
+            "recall": 0.0417,
+            "f1": 0.0556,
+            "support": 24
+          },
+          "belly_pain": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 16
+          },
+          "burping": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            350,
+            14,
+            11,
+            4,
+            3
+          ],
+          [
+            24,
+            1,
+            0,
+            2,
+            0
+          ],
+          [
+            22,
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            15,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            8,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.1919,
+            "balanced_accuracy": 0.1942,
+            "accuracy": 0.7964
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.1925,
+            "balanced_accuracy": 0.2013,
+            "accuracy": 0.7308
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.7661,
+            "mean_confidence": 0.8784
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.7941,
+            "mean_confidence": 0.901
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.9431,
+          "abstained_count": 26,
+          "accepted_accuracy": 0.7935,
+          "accepted_macro_f1": 0.1909
+        }
+      },
+      "feature_set": "wav2vec2"
+    },
+    {
+      "task": "5class",
+      "model": "svm_rbf",
+      "use_aug": true,
+      "tuned_threshold": 0.5,
+      "fold_macro_f1_mean": 0.1905,
+      "fold_macro_f1_std": 0.0207,
+      "overall": {
+        "macro_f1": 0.1919,
+        "weighted_f1": 0.7577,
+        "balanced_accuracy": 0.2011,
+        "accuracy": 0.8118,
+        "macro_pr_auc": 0.2034,
+        "macro_roc_auc": 0.4643,
+        "per_class_pr_auc": {
+          "hungry": 0.8373,
+          "discomfort": 0.073,
+          "tired": 0.0599,
+          "belly_pain": 0.0344,
+          "burping": 0.0125
+        },
+        "per_class": {
+          "hungry": {
+            "precision": 0.8447,
+            "recall": 0.9686,
+            "f1": 0.9024,
+            "support": 382
+          },
+          "discomfort": {
+            "precision": 0.125,
+            "recall": 0.037,
+            "f1": 0.0571,
+            "support": 27
+          },
+          "tired": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 24
+          },
+          "belly_pain": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 16
+          },
+          "burping": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            370,
+            5,
+            3,
+            3,
+            1
+          ],
+          [
+            26,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            23,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            12,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            7,
+            1,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.2008,
+            "balanced_accuracy": 0.2058,
+            "accuracy": 0.8473
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.1747,
+            "balanced_accuracy": 0.1944,
+            "accuracy": 0.7582
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.8149,
+            "mean_confidence": 0.7281
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.7941,
+            "mean_confidence": 0.7358
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.9891,
+          "abstained_count": 5,
+          "accepted_accuracy": 0.8208,
+          "accepted_macro_f1": 0.1941
+        }
+      },
+      "feature_set": "wav2vec2"
+    },
+    {
+      "task": "5class",
+      "model": "svm_rbf",
+      "use_aug": false,
+      "tuned_threshold": 0.5,
+      "fold_macro_f1_mean": 0.1821,
+      "fold_macro_f1_std": 0.0019,
+      "overall": {
+        "macro_f1": 0.1821,
+        "weighted_f1": 0.7612,
+        "balanced_accuracy": 0.2,
+        "accuracy": 0.8359,
+        "macro_pr_auc": 0.2053,
+        "macro_roc_auc": 0.5135,
+        "per_class_pr_auc": {
+          "hungry": 0.825,
+          "discomfort": 0.0808,
+          "tired": 0.0641,
+          "belly_pain": 0.0303,
+          "burping": 0.0264
+        },
+        "per_class": {
+          "hungry": {
+            "precision": 0.8359,
+            "recall": 1.0,
+            "f1": 0.9106,
+            "support": 382
+          },
+          "discomfort": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 27
+          },
+          "tired": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 24
+          },
+          "belly_pain": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 16
+          },
+          "burping": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            382,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            27,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            24,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            16,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            8,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.1864,
+            "balanced_accuracy": 0.2,
+            "accuracy": 0.8727
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.1753,
+            "balanced_accuracy": 0.2,
+            "accuracy": 0.7802
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.8355,
+            "mean_confidence": 0.8383
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.8382,
+            "mean_confidence": 0.8568
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.9978,
+          "abstained_count": 1,
+          "accepted_accuracy": 0.8355,
+          "accepted_macro_f1": 0.1821
+        }
+      },
+      "feature_set": "wav2vec2"
+    },
+    {
+      "task": "5class",
+      "model": "mlp",
+      "use_aug": true,
+      "tuned_threshold": 0.5,
+      "fold_macro_f1_mean": 0.1814,
+      "fold_macro_f1_std": 0.0179,
+      "overall": {
+        "macro_f1": 0.1871,
+        "weighted_f1": 0.7188,
+        "balanced_accuracy": 0.188,
+        "accuracy": 0.7243,
+        "macro_pr_auc": 0.2108,
+        "macro_roc_auc": 0.5062,
+        "per_class_pr_auc": {
+          "hungry": 0.8508,
+          "discomfort": 0.0713,
+          "tired": 0.0576,
+          "belly_pain": 0.0621,
+          "burping": 0.0124
+        },
+        "per_class": {
+          "hungry": {
+            "precision": 0.8479,
+            "recall": 0.8613,
+            "f1": 0.8545,
+            "support": 382
+          },
+          "discomfort": {
+            "precision": 0.0435,
+            "recall": 0.037,
+            "f1": 0.04,
+            "support": 27
+          },
+          "tired": {
+            "precision": 0.04,
+            "recall": 0.0417,
+            "f1": 0.0408,
+            "support": 24
+          },
+          "belly_pain": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 16
+          },
+          "burping": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            329,
+            19,
+            18,
+            6,
+            10
+          ],
+          [
+            24,
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            20,
+            0,
+            1,
+            0,
+            3
+          ],
+          [
+            8,
+            2,
+            5,
+            0,
+            1
+          ],
+          [
+            7,
+            1,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.1824,
+            "balanced_accuracy": 0.1792,
+            "accuracy": 0.7309
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.187,
+            "balanced_accuracy": 0.1971,
+            "accuracy": 0.7143
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.7352,
+            "mean_confidence": 0.8301
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.6618,
+            "mean_confidence": 0.8501
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.895,
+          "abstained_count": 48,
+          "accepted_accuracy": 0.7604,
+          "accepted_macro_f1": 0.175
+        }
+      },
+      "feature_set": "wav2vec2"
+    },
+    {
+      "task": "5class",
+      "model": "mlp",
+      "use_aug": false,
+      "tuned_threshold": 0.5,
+      "fold_macro_f1_mean": 0.1946,
+      "fold_macro_f1_std": 0.0275,
+      "overall": {
+        "macro_f1": 0.2008,
+        "weighted_f1": 0.7324,
+        "balanced_accuracy": 0.2037,
+        "accuracy": 0.7571,
+        "macro_pr_auc": 0.2117,
+        "macro_roc_auc": 0.4999,
+        "per_class_pr_auc": {
+          "hungry": 0.8421,
+          "discomfort": 0.0822,
+          "tired": 0.0632,
+          "belly_pain": 0.058,
+          "burping": 0.0129
+        },
+        "per_class": {
+          "hungry": {
+            "precision": 0.8386,
+            "recall": 0.8979,
+            "f1": 0.8673,
+            "support": 382
+          },
+          "discomfort": {
+            "precision": 0.0667,
+            "recall": 0.037,
+            "f1": 0.0476,
+            "support": 27
+          },
+          "tired": {
+            "precision": 0.0952,
+            "recall": 0.0833,
+            "f1": 0.0889,
+            "support": 24
+          },
+          "belly_pain": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 16
+          },
+          "burping": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            343,
+            12,
+            17,
+            6,
+            4
+          ],
+          [
+            23,
+            1,
+            2,
+            1,
+            0
+          ],
+          [
+            20,
+            1,
+            2,
+            0,
+            1
+          ],
+          [
+            15,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            8,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.1922,
+            "balanced_accuracy": 0.1925,
+            "accuracy": 0.7891
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.2004,
+            "balanced_accuracy": 0.2096,
+            "accuracy": 0.7088
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.7584,
+            "mean_confidence": 0.8252
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.75,
+            "mean_confidence": 0.8533
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.9059,
+          "abstained_count": 43,
+          "accepted_accuracy": 0.7802,
+          "accepted_macro_f1": 0.1871
+        }
+      },
+      "feature_set": "wav2vec2"
+    },
+    {
+      "task": "5class",
+      "model": "lightgbm",
+      "use_aug": true,
+      "tuned_threshold": 0.5,
+      "fold_macro_f1_mean": 0.1883,
+      "fold_macro_f1_std": 0.0189,
+      "overall": {
+        "macro_f1": 0.1908,
+        "weighted_f1": 0.7531,
+        "balanced_accuracy": 0.2011,
+        "accuracy": 0.8118,
+        "macro_pr_auc": 0.1958,
+        "macro_roc_auc": 0.4373,
+        "per_class_pr_auc": {
+          "hungry": 0.8165,
+          "discomfort": 0.0722,
+          "tired": 0.0401,
+          "belly_pain": 0.0355,
+          "burping": 0.0146
+        },
+        "per_class": {
+          "hungry": {
+            "precision": 0.8352,
+            "recall": 0.9686,
+            "f1": 0.897,
+            "support": 382
+          },
+          "discomfort": {
+            "precision": 0.125,
+            "recall": 0.037,
+            "f1": 0.0571,
+            "support": 27
+          },
+          "tired": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 24
+          },
+          "belly_pain": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 16
+          },
+          "burping": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            370,
+            6,
+            1,
+            3,
+            2
+          ],
+          [
+            26,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            24,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            15,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            8,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.2012,
+            "balanced_accuracy": 0.2058,
+            "accuracy": 0.8473
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.1725,
+            "balanced_accuracy": 0.1944,
+            "accuracy": 0.7582
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.8098,
+            "mean_confidence": 0.9687
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.8235,
+            "mean_confidence": 0.958
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.9825,
+          "abstained_count": 8,
+          "accepted_accuracy": 0.8196,
+          "accepted_macro_f1": 0.1921
+        }
+      },
+      "feature_set": "wav2vec2"
+    },
+    {
+      "task": "5class",
+      "model": "lightgbm",
+      "use_aug": false,
+      "tuned_threshold": 0.5,
+      "fold_macro_f1_mean": 0.1818,
+      "fold_macro_f1_std": 0.0016,
+      "overall": {
+        "macro_f1": 0.1819,
+        "weighted_f1": 0.7601,
+        "balanced_accuracy": 0.1995,
+        "accuracy": 0.8337,
+        "macro_pr_auc": 0.2027,
+        "macro_roc_auc": 0.4807,
+        "per_class_pr_auc": {
+          "hungry": 0.8329,
+          "discomfort": 0.0632,
+          "tired": 0.0445,
+          "belly_pain": 0.037,
+          "burping": 0.0358
+        },
+        "per_class": {
+          "hungry": {
+            "precision": 0.8355,
+            "recall": 0.9974,
+            "f1": 0.9093,
+            "support": 382
+          },
+          "discomfort": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 27
+          },
+          "tired": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 24
+          },
+          "belly_pain": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 16
+          },
+          "burping": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            381,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            27,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            24,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            16,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            8,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.186,
+            "balanced_accuracy": 0.1992,
+            "accuracy": 0.8691
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.1753,
+            "balanced_accuracy": 0.2,
+            "accuracy": 0.7802
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.8355,
+            "mean_confidence": 0.9931
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.8235,
+            "mean_confidence": 0.9829
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 1.0,
+          "abstained_count": 0,
+          "accepted_accuracy": 0.8337,
+          "accepted_macro_f1": 0.1819
+        }
+      },
+      "feature_set": "wav2vec2"
+    }
+  ],
+  "best_per_task": {
+    "binary": {
+      "task": "binary",
+      "model": "svm_rbf",
+      "use_aug": true,
+      "tuned_threshold": 0.7,
+      "fold_macro_f1_mean": 0.5028,
+      "fold_macro_f1_std": 0.0496,
+      "overall": {
+        "macro_f1": 0.5581,
+        "weighted_f1": 0.7731,
+        "balanced_accuracy": 0.5529,
+        "accuracy": 0.7899,
+        "macro_pr_auc": 0.8379,
+        "macro_roc_auc": 0.5321,
+        "per_class_pr_auc": {
+          "other": 0.2196,
+          "hungry": 0.8379
+        },
+        "per_class": {
+          "other": {
+            "precision": 0.2941,
+            "recall": 0.2,
+            "f1": 0.2381,
+            "support": 75
+          },
+          "hungry": {
+            "precision": 0.8522,
+            "recall": 0.9058,
+            "f1": 0.8782,
+            "support": 382
+          }
+        },
+        "confusion_matrix": [
+          [
+            15,
+            60
+          ],
+          [
+            36,
+            346
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.5496,
+            "balanced_accuracy": 0.5479,
+            "accuracy": 0.8073
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.5651,
+            "balanced_accuracy": 0.5613,
+            "accuracy": 0.7637
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.8149,
+            "mean_confidence": 0.8421
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.6471,
+            "mean_confidence": 0.7719
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.9803,
+          "abstained_count": 9,
+          "accepted_accuracy": 0.7991,
+          "accepted_macro_f1": 0.5477
+        }
+      },
+      "feature_set": "ast"
+    },
+    "4class": {
+      "task": "4class",
+      "model": "mlp",
+      "use_aug": false,
+      "tuned_threshold": 0.5,
+      "fold_macro_f1_mean": 0.2713,
+      "fold_macro_f1_std": 0.0598,
+      "overall": {
+        "macro_f1": 0.2727,
+        "weighted_f1": 0.7552,
+        "balanced_accuracy": 0.2718,
+        "accuracy": 0.7899,
+        "macro_pr_auc": 0.2757,
+        "macro_roc_auc": 0.4688,
+        "per_class_pr_auc": {
+          "hungry": 0.8213,
+          "physical_distress": 0.1654,
+          "tired": 0.1013,
+          "burping": 0.0147
+        },
+        "per_class": {
+          "hungry": {
+            "precision": 0.8412,
+            "recall": 0.9293,
+            "f1": 0.8831,
+            "support": 382
+          },
+          "physical_distress": {
+            "precision": 0.2,
+            "recall": 0.1163,
+            "f1": 0.1471,
+            "support": 43
+          },
+          "tired": {
+            "precision": 0.1111,
+            "recall": 0.0417,
+            "f1": 0.0606,
+            "support": 24
+          },
+          "burping": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            355,
+            18,
+            8,
+            1
+          ],
+          [
+            38,
+            5,
+            0,
+            0
+          ],
+          [
+            21,
+            2,
+            1,
+            0
+          ],
+          [
+            8,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.2479,
+            "balanced_accuracy": 0.2509,
+            "accuracy": 0.8036
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.3015,
+            "balanced_accuracy": 0.2944,
+            "accuracy": 0.7692
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.7892,
+            "mean_confidence": 0.8959
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.7941,
+            "mean_confidence": 0.8681
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.965,
+          "abstained_count": 16,
+          "accepted_accuracy": 0.805,
+          "accepted_macro_f1": 0.2803
+        }
+      },
+      "feature_set": "wav2vec2"
+    },
+    "5class": {
+      "task": "5class",
+      "model": "logreg",
+      "use_aug": true,
+      "tuned_threshold": 0.5,
+      "fold_macro_f1_mean": 0.2043,
+      "fold_macro_f1_std": 0.0416,
+      "overall": {
+        "macro_f1": 0.2116,
+        "weighted_f1": 0.7408,
+        "balanced_accuracy": 0.2133,
+        "accuracy": 0.7724,
+        "macro_pr_auc": 0.2147,
+        "macro_roc_auc": 0.4987,
+        "per_class_pr_auc": {
+          "hungry": 0.8493,
+          "discomfort": 0.1015,
+          "tired": 0.0631,
+          "belly_pain": 0.0477,
+          "burping": 0.012
+        },
+        "per_class": {
+          "hungry": {
+            "precision": 0.8369,
+            "recall": 0.9136,
+            "f1": 0.8736,
+            "support": 382
+          },
+          "discomfort": {
+            "precision": 0.1579,
+            "recall": 0.1111,
+            "f1": 0.1304,
+            "support": 27
+          },
+          "tired": {
+            "precision": 0.0769,
+            "recall": 0.0417,
+            "f1": 0.0541,
+            "support": 24
+          },
+          "belly_pain": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 16
+          },
+          "burping": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 8
+          }
+        },
+        "confusion_matrix": [
+          [
+            349,
+            16,
+            9,
+            4,
+            4
+          ],
+          [
+            24,
+            3,
+            0,
+            0,
+            0
+          ],
+          [
+            23,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            13,
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            8,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "audit": {
+        "by_platform": {
+          "Android": {
+            "count": 275,
+            "macro_f1": 0.1892,
+            "balanced_accuracy": 0.1917,
+            "accuracy": 0.7855
+          },
+          "iOS": {
+            "count": 182,
+            "macro_f1": 0.244,
+            "balanced_accuracy": 0.2405,
+            "accuracy": 0.7527
+          }
+        },
+        "by_silence": {
+          "normal_silence": {
+            "count": 389,
+            "accuracy": 0.7712,
+            "mean_confidence": 0.8845
+          },
+          "high_silence_gt70pct": {
+            "count": 68,
+            "accuracy": 0.7794,
+            "mean_confidence": 0.8971
+          }
+        },
+        "confidence_gating": {
+          "threshold": 0.55,
+          "coverage": 0.9453,
+          "abstained_count": 25,
+          "accepted_accuracy": 0.7847,
+          "accepted_macro_f1": 0.2081
+        }
+      },
+      "feature_set": "wav2vec2"
+    }
+  }
+}

@@ -1,0 +1,599 @@
+{
+  "binary": {
+    "model": "debiased_adv_wav2vec2_mlp (active_window + codec_aug + GRL_platform_gender + logit_adj)",
+    "metrics": {
+      "macro_f1": 0.5241,
+      "weighted_f1": 0.7186,
+      "balanced_accuracy": 0.5314,
+      "accuracy": 0.7002,
+      "macro_pr_auc": 0.8627,
+      "macro_roc_auc": 0.568,
+      "per_class_pr_auc": {
+        "other": 0.2036,
+        "hungry": 0.8627
+      },
+      "per_class": {
+        "other": {
+          "precision": 0.2019,
+          "recall": 0.28,
+          "f1": 0.2346,
+          "support": 75
+        },
+        "hungry": {
+          "precision": 0.847,
+          "recall": 0.7827,
+          "f1": 0.8136,
+          "support": 382
+        }
+      },
+      "confusion_matrix": [
+        [
+          21,
+          54
+        ],
+        [
+          83,
+          299
+        ]
+      ]
+    },
+    "true_counts": {
+      "other": 75,
+      "hungry": 382
+    },
+    "pred_counts": {
+      "other": 104,
+      "hungry": 353
+    },
+    "per_class_recall": {
+      "other": 0.28,
+      "hungry": 0.7827
+    },
+    "platform": {
+      "Android": {
+        "n": 275,
+        "true_hungry_pct": 87.3,
+        "pred_hungry_pct": 77.5,
+        "accuracy": 0.72,
+        "balanced_acc": 0.5345,
+        "macro_f1": 0.5181
+      },
+      "iOS": {
+        "n": 182,
+        "true_hungry_pct": 78.0,
+        "pred_hungry_pct": 76.9,
+        "accuracy": 0.6703,
+        "balanced_acc": 0.5283,
+        "macro_f1": 0.5278
+      }
+    },
+    "gender": {
+      "f": {
+        "n": 181,
+        "true_hungry_pct": 82.9,
+        "pred_hungry_pct": 78.5,
+        "accuracy": 0.7017,
+        "balanced_acc": 0.5257,
+        "macro_f1": 0.5218
+      },
+      "m": {
+        "n": 276,
+        "true_hungry_pct": 84.1,
+        "pred_hungry_pct": 76.4,
+        "accuracy": 0.6993,
+        "balanced_acc": 0.5357,
+        "macro_f1": 0.5256
+      }
+    },
+    "age": {
+      "22": {
+        "n": 10,
+        "true_hungry_pct": 90.0,
+        "pred_hungry_pct": 80.0,
+        "accuracy": 0.7,
+        "balanced_acc": 0.3889,
+        "macro_f1": 0.4118
+      },
+      "26": {
+        "n": 162,
+        "true_hungry_pct": 80.2,
+        "pred_hungry_pct": 77.8,
+        "accuracy": 0.6667,
+        "balanced_acc": 0.4978,
+        "macro_f1": 0.4975
+      },
+      "4": {
+        "n": 149,
+        "true_hungry_pct": 89.3,
+        "pred_hungry_pct": 78.5,
+        "accuracy": 0.745,
+        "balanced_acc": 0.5547,
+        "macro_f1": 0.5282
+      },
+      "48": {
+        "n": 55,
+        "true_hungry_pct": 76.4,
+        "pred_hungry_pct": 74.5,
+        "accuracy": 0.6909,
+        "balanced_acc": 0.5852,
+        "macro_f1": 0.5828
+      },
+      "72": {
+        "n": 81,
+        "true_hungry_pct": 84.0,
+        "pred_hungry_pct": 75.3,
+        "accuracy": 0.6914,
+        "balanced_acc": 0.5362,
+        "macro_f1": 0.5243
+      }
+    },
+    "artifact_corr_with_p_hungry": {
+      "raw_rms": -0.0388,
+      "silence_pct": 0.0616
+    },
+    "audit": {
+      "by_platform": {
+        "Android": {
+          "count": 275,
+          "macro_f1": 0.5181,
+          "balanced_accuracy": 0.5345,
+          "accuracy": 0.72
+        },
+        "iOS": {
+          "count": 182,
+          "macro_f1": 0.5278,
+          "balanced_accuracy": 0.5283,
+          "accuracy": 0.6703
+        }
+      },
+      "by_silence": {
+        "normal_silence": {
+          "count": 389,
+          "accuracy": 0.7018,
+          "mean_confidence": 0.8278
+        },
+        "high_silence_gt70pct": {
+          "count": 68,
+          "accuracy": 0.6912,
+          "mean_confidence": 0.8436
+        }
+      },
+      "confidence_gating": {
+        "threshold": 0.55,
+        "coverage": 0.965,
+        "abstained_count": 16,
+        "accepted_accuracy": 0.7143,
+        "accepted_macro_f1": 0.5368
+      }
+    }
+  },
+  "4class": {
+    "model": "debiased_adv_wav2vec2_mlp (active_window + codec_aug + GRL_platform_gender + logit_adj)",
+    "metrics": {
+      "macro_f1": 0.2839,
+      "weighted_f1": 0.7219,
+      "balanced_accuracy": 0.2801,
+      "accuracy": 0.7024,
+      "macro_pr_auc": 0.2818,
+      "macro_roc_auc": 0.5241,
+      "per_class_pr_auc": {
+        "hungry": 0.8589,
+        "physical_distress": 0.1918,
+        "tired": 0.0577,
+        "burping": 0.0187
+      },
+      "per_class": {
+        "hungry": {
+          "precision": 0.8591,
+          "recall": 0.8141,
+          "f1": 0.836,
+          "support": 382
+        },
+        "physical_distress": {
+          "precision": 0.24,
+          "recall": 0.1395,
+          "f1": 0.1765,
+          "support": 43
+        },
+        "tired": {
+          "precision": 0.0976,
+          "recall": 0.1667,
+          "f1": 0.1231,
+          "support": 24
+        },
+        "burping": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 8
+        }
+      },
+      "confusion_matrix": [
+        [
+          311,
+          18,
+          31,
+          22
+        ],
+        [
+          25,
+          6,
+          6,
+          6
+        ],
+        [
+          18,
+          1,
+          4,
+          1
+        ],
+        [
+          8,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "true_counts": {
+      "hungry": 382,
+      "physical_distress": 43,
+      "tired": 24,
+      "burping": 8
+    },
+    "pred_counts": {
+      "hungry": 362,
+      "physical_distress": 25,
+      "tired": 41,
+      "burping": 29
+    },
+    "per_class_recall": {
+      "hungry": 0.8141,
+      "physical_distress": 0.1395,
+      "tired": 0.1667,
+      "burping": 0.0
+    },
+    "platform": {
+      "Android": {
+        "n": 275,
+        "true_hungry_pct": 87.3,
+        "pred_hungry_pct": 80.4,
+        "accuracy": 0.72,
+        "balanced_acc": 0.2372,
+        "macro_f1": 0.25
+      },
+      "iOS": {
+        "n": 182,
+        "true_hungry_pct": 78.0,
+        "pred_hungry_pct": 77.5,
+        "accuracy": 0.6758,
+        "balanced_acc": 0.3169,
+        "macro_f1": 0.3173
+      }
+    },
+    "gender": {
+      "f": {
+        "n": 181,
+        "true_hungry_pct": 82.9,
+        "pred_hungry_pct": 78.5,
+        "accuracy": 0.6851,
+        "balanced_acc": 0.2769,
+        "macro_f1": 0.2954
+      },
+      "m": {
+        "n": 276,
+        "true_hungry_pct": 84.1,
+        "pred_hungry_pct": 79.7,
+        "accuracy": 0.7138,
+        "balanced_acc": 0.299,
+        "macro_f1": 0.2827
+      }
+    },
+    "age": {
+      "22": {
+        "n": 10,
+        "true_hungry_pct": 90.0,
+        "pred_hungry_pct": 80.0,
+        "accuracy": 0.7,
+        "balanced_acc": 0.3889,
+        "macro_f1": 0.2059
+      },
+      "26": {
+        "n": 162,
+        "true_hungry_pct": 80.2,
+        "pred_hungry_pct": 80.9,
+        "accuracy": 0.7037,
+        "balanced_acc": 0.3154,
+        "macro_f1": 0.3375
+      },
+      "4": {
+        "n": 149,
+        "true_hungry_pct": 89.3,
+        "pred_hungry_pct": 79.9,
+        "accuracy": 0.7517,
+        "balanced_acc": 0.2882,
+        "macro_f1": 0.2845
+      },
+      "48": {
+        "n": 55,
+        "true_hungry_pct": 76.4,
+        "pred_hungry_pct": 72.7,
+        "accuracy": 0.6,
+        "balanced_acc": 0.2738,
+        "macro_f1": 0.2406
+      },
+      "72": {
+        "n": 81,
+        "true_hungry_pct": 84.0,
+        "pred_hungry_pct": 79.0,
+        "accuracy": 0.679,
+        "balanced_acc": 0.2022,
+        "macro_f1": 0.2083
+      }
+    },
+    "artifact_corr_with_p_hungry": {
+      "raw_rms": 0.0302,
+      "silence_pct": 0.0107
+    },
+    "audit": {
+      "by_platform": {
+        "Android": {
+          "count": 275,
+          "macro_f1": 0.25,
+          "balanced_accuracy": 0.2372,
+          "accuracy": 0.72
+        },
+        "iOS": {
+          "count": 182,
+          "macro_f1": 0.3173,
+          "balanced_accuracy": 0.3169,
+          "accuracy": 0.6758
+        }
+      },
+      "by_silence": {
+        "normal_silence": {
+          "count": 389,
+          "accuracy": 0.7121,
+          "mean_confidence": 0.7903
+        },
+        "high_silence_gt70pct": {
+          "count": 68,
+          "accuracy": 0.6471,
+          "mean_confidence": 0.7772
+        }
+      },
+      "confidence_gating": {
+        "threshold": 0.55,
+        "coverage": 0.8731,
+        "abstained_count": 58,
+        "accepted_accuracy": 0.7293,
+        "accepted_macro_f1": 0.2771
+      }
+    }
+  },
+  "5class": {
+    "model": "debiased_adv_wav2vec2_mlp (active_window + codec_aug + GRL_platform_gender + logit_adj)",
+    "metrics": {
+      "macro_f1": 0.2156,
+      "weighted_f1": 0.7053,
+      "balanced_accuracy": 0.2249,
+      "accuracy": 0.6937,
+      "macro_pr_auc": 0.2112,
+      "macro_roc_auc": 0.5214,
+      "per_class_pr_auc": {
+        "hungry": 0.8488,
+        "discomfort": 0.084,
+        "tired": 0.061,
+        "belly_pain": 0.0393,
+        "burping": 0.023
+      },
+      "per_class": {
+        "hungry": {
+          "precision": 0.8478,
+          "recall": 0.8168,
+          "f1": 0.832,
+          "support": 382
+        },
+        "discomfort": {
+          "precision": 0.0476,
+          "recall": 0.037,
+          "f1": 0.0417,
+          "support": 27
+        },
+        "tired": {
+          "precision": 0.08,
+          "recall": 0.0833,
+          "f1": 0.0816,
+          "support": 24
+        },
+        "belly_pain": {
+          "precision": 0.0435,
+          "recall": 0.0625,
+          "f1": 0.0513,
+          "support": 16
+        },
+        "burping": {
+          "precision": 0.05,
+          "recall": 0.125,
+          "f1": 0.0714,
+          "support": 8
+        }
+      },
+      "confusion_matrix": [
+        [
+          312,
+          18,
+          18,
+          18,
+          16
+        ],
+        [
+          19,
+          1,
+          2,
+          3,
+          2
+        ],
+        [
+          20,
+          1,
+          2,
+          1,
+          0
+        ],
+        [
+          10,
+          1,
+          3,
+          1,
+          1
+        ],
+        [
+          7,
+          0,
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    "true_counts": {
+      "hungry": 382,
+      "discomfort": 27,
+      "tired": 24,
+      "belly_pain": 16,
+      "burping": 8
+    },
+    "pred_counts": {
+      "hungry": 368,
+      "discomfort": 21,
+      "tired": 25,
+      "belly_pain": 23,
+      "burping": 20
+    },
+    "per_class_recall": {
+      "hungry": 0.8168,
+      "discomfort": 0.037,
+      "tired": 0.0833,
+      "belly_pain": 0.0625,
+      "burping": 0.125
+    },
+    "platform": {
+      "Android": {
+        "n": 275,
+        "true_hungry_pct": 87.3,
+        "pred_hungry_pct": 78.5,
+        "accuracy": 0.7055,
+        "balanced_acc": 0.2898,
+        "macro_f1": 0.217
+      },
+      "iOS": {
+        "n": 182,
+        "true_hungry_pct": 78.0,
+        "pred_hungry_pct": 83.5,
+        "accuracy": 0.6758,
+        "balanced_acc": 0.2058,
+        "macro_f1": 0.2019
+      }
+    },
+    "gender": {
+      "f": {
+        "n": 181,
+        "true_hungry_pct": 82.9,
+        "pred_hungry_pct": 82.9,
+        "accuracy": 0.7017,
+        "balanced_acc": 0.3821,
+        "macro_f1": 0.2227
+      },
+      "m": {
+        "n": 276,
+        "true_hungry_pct": 84.1,
+        "pred_hungry_pct": 79.0,
+        "accuracy": 0.6884,
+        "balanced_acc": 0.2594,
+        "macro_f1": 0.218
+      }
+    },
+    "age": {
+      "22": {
+        "n": 10,
+        "true_hungry_pct": 90.0,
+        "pred_hungry_pct": 80.0,
+        "accuracy": 0.7,
+        "balanced_acc": 0.3889,
+        "macro_f1": 0.1647
+      },
+      "26": {
+        "n": 162,
+        "true_hungry_pct": 80.2,
+        "pred_hungry_pct": 80.9,
+        "accuracy": 0.6852,
+        "balanced_acc": 0.2469,
+        "macro_f1": 0.2285
+      },
+      "4": {
+        "n": 149,
+        "true_hungry_pct": 89.3,
+        "pred_hungry_pct": 80.5,
+        "accuracy": 0.7383,
+        "balanced_acc": 0.1972,
+        "macro_f1": 0.199
+      },
+      "48": {
+        "n": 55,
+        "true_hungry_pct": 76.4,
+        "pred_hungry_pct": 80.0,
+        "accuracy": 0.6364,
+        "balanced_acc": 0.2619,
+        "macro_f1": 0.2581
+      },
+      "72": {
+        "n": 81,
+        "true_hungry_pct": 84.0,
+        "pred_hungry_pct": 80.2,
+        "accuracy": 0.6667,
+        "balanced_acc": 0.1588,
+        "macro_f1": 0.1624
+      }
+    },
+    "artifact_corr_with_p_hungry": {
+      "raw_rms": -0.0639,
+      "silence_pct": 0.0537
+    },
+    "audit": {
+      "by_platform": {
+        "Android": {
+          "count": 275,
+          "macro_f1": 0.217,
+          "balanced_accuracy": 0.2898,
+          "accuracy": 0.7055
+        },
+        "iOS": {
+          "count": 182,
+          "macro_f1": 0.2019,
+          "balanced_accuracy": 0.2058,
+          "accuracy": 0.6758
+        }
+      },
+      "by_silence": {
+        "normal_silence": {
+          "count": 389,
+          "accuracy": 0.6967,
+          "mean_confidence": 0.7782
+        },
+        "high_silence_gt70pct": {
+          "count": 68,
+          "accuracy": 0.6765,
+          "mean_confidence": 0.7959
+        }
+      },
+      "confidence_gating": {
+        "threshold": 0.55,
+        "coverage": 0.849,
+        "abstained_count": 69,
+        "accepted_accuracy": 0.7397,
+        "accepted_macro_f1": 0.219
+      }
+    }
+  }
+}

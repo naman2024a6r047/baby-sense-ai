@@ -1,0 +1,15 @@
+.venv
+.git
+frontend/node_modules
+artifacts/hf_models
+artifacts/features
+artifacts/models
+artifacts/onnx/backbone_ast.onnx
+artifacts/onnx/feature_extractor_ast
+donateacry-corpus-master/donateacry-android-upload-bucket
+donateacry-corpus-master/donateacry-ios-upload-bucket
+tests
+.pytest_cache
+__pycache__
+*.zip
+Baby_Sense_AI_Complete_Guide.pdf

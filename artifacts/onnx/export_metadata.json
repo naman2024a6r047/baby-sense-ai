@@ -1,0 +1,58 @@
+{
+  "classifiers": {
+    "4class": {
+      "task": "4class",
+      "model_name": "debiased_adv_mlp",
+      "feature_set": "wav2vec2",
+      "class_names": [
+        "hungry",
+        "physical_distress",
+        "tired",
+        "burping"
+      ],
+      "tuned_threshold": 0.5,
+      "feature_dim": 1536,
+      "onnx_file": "classifier_4class.onnx",
+      "max_prob_abs_diff": 2e-07
+    },
+    "5class": {
+      "task": "5class",
+      "model_name": "debiased_adv_mlp",
+      "feature_set": "wav2vec2",
+      "class_names": [
+        "hungry",
+        "discomfort",
+        "tired",
+        "belly_pain",
+        "burping"
+      ],
+      "tuned_threshold": 0.5,
+      "feature_dim": 1536,
+      "onnx_file": "classifier_5class.onnx",
+      "max_prob_abs_diff": 2e-07
+    },
+    "binary": {
+      "task": "binary",
+      "model_name": "debiased_adv_mlp",
+      "feature_set": "wav2vec2",
+      "class_names": [
+        "other",
+        "hungry"
+      ],
+      "tuned_threshold": 0.5,
+      "feature_dim": 1536,
+      "onnx_file": "classifier_binary.onnx",
+      "max_prob_abs_diff": 1e-07
+    }
+  },
+  "backbones": {
+    "wav2vec2": {
+      "backbone": "wav2vec2",
+      "model_id": "facebook/wav2vec2-base",
+      "onnx_file": "backbone_wav2vec2.onnx",
+      "embedding_dim": 1536,
+      "max_emb_abs_diff": 6.4e-05
+    }
+  },
+  "mode": "debiased_adversarial_gpu"
+}
