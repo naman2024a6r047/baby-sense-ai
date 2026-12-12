@@ -2,6 +2,8 @@
 
 import os
 
+os.environ["GRADIO_SSR_MODE"] = "false"
+
 try:
     import spaces
 except ImportError:  # Local runs without Hugging Face ZeroGPU runtime
@@ -38,11 +40,11 @@ if gr is not None:
 
     # Ensure /gradio is mounted ahead of the catch-all "/" React StaticFiles mount
     app.router.routes[:] = [r for r in app.router.routes if getattr(r, "name", None) != "frontend"]
-    app = gr.mount_gradio_app(app, _gradio_app, path="/gradio")
+    app = gr.mount_gradio_app(app, _gradio_app, path="/gradio", ssr_mode=False)
     if FRONTEND_DIST.is_dir():
         app.mount("/", StaticFiles(directory=str(FRONTEND_DIST), html=True), name="frontend")
 
 
 if __name__ == "__main__":
-    port = int(os.environ.get("PORT", "7860"))
+    port = int(os.environ.get("GRADIO_SERVER_PORT") or os.environ.get("PORT") or "7860")
     uvicorn.run(app, host="0.0.0.0", port=port, proxy_headers=True, forwarded_allow_ips="*")
