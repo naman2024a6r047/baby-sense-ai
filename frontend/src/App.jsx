@@ -126,14 +126,20 @@ function formatAgo(ts) {
   return `${h}h ${m}m ago`;
 }
 
-function confidenceTier(prob) {
-  if (prob >= 0.75) return { text: "Strong Match", cls: "tier-high" };
-  if (prob >= 0.55) return { text: "Likely", cls: "tier-mid" };
-  return { text: "Uncertain", cls: "tier-low" };
+function scoreTier(prob) {
+  if (prob >= 0.75) return { text: "High model score", cls: "tier-high" };
+  if (prob >= 0.55) return { text: "Moderate model score", cls: "tier-mid" };
+  return { text: "Low model score", cls: "tier-low" };
+}
+
+function getPrimaryPrediction(data, preferredMode = "4class") {
+  if (!data || !data.predictions) return null;
+  if (data.predictions.predicted_label) return data.predictions;
+  return data.predictions[preferredMode] || data.predictions["4class"] || Object.values(data.predictions)[0] || null;
 }
 
 function formatClarity(diag) {
-  if (!diag) return "Ready";
+  if (!diag) return "Not checked";
   if (diag.warnings?.includes("low_volume")) return "Too Quiet";
   if (diag.warnings?.includes("high_silence")) return "Mostly Quiet";
   if (diag.warnings?.includes("input_clipping")) return "Too Loud";
@@ -166,6 +172,7 @@ export default function App() {
   const [recordSeconds, setRecordSeconds] = useState(0);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
+  const [rejectedInfo, setRejectedInfo] = useState(null);
   const [result, setResult] = useState(null);
   const [showBellMenu, setShowBellMenu] = useState(false);
 
@@ -367,6 +374,7 @@ export default function App() {
     }
     setIsAnalyzing(true);
     setErrorMsg("");
+    setRejectedInfo(null);
     try {
       const form = new FormData();
       form.append("file", targetFile, targetFile.name);
@@ -374,8 +382,32 @@ export default function App() {
         method: "POST",
         body: form,
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.detail || `Server error (${res.status})`);
+      let data = null;
+      try {
+        data = await res.json();
+      } catch {
+        data = null;
+      }
+
+      if (res.status === 422 || data?.status === "rejected" || data?.error_code === "unusable_audio") {
+        setResult(null);
+        const msg = "No usable audio detected. Try another recording.";
+        setRejectedInfo({
+          message: msg,
+          detail: data?.detail || msg,
+          reasons: data?.reasons || [],
+          diagnostics: data?.audio_diagnostics || null,
+        });
+        setErrorMsg(msg);
+        return;
+      }
+
+      if (!res.ok) {
+        setResult(null);
+        throw new Error(data?.detail || `Server error (${res.status})`);
+      }
+
+      setRejectedInfo(null);
       setResult(data);
       setHistory((prev) => [
         {
@@ -388,6 +420,7 @@ export default function App() {
         ...prev.slice(0, 19),
       ]);
     } catch (err) {
+      setResult(null);
       setErrorMsg(`Analysis failed: ${err.message}`);
     } finally {
       setIsAnalyzing(false);
@@ -420,9 +453,9 @@ export default function App() {
       : taskMode;
   const primaryPred = primaryKey ? normalizedPreds[primaryKey] : null;
   const primaryMeta = primaryPred ? getMeta(primaryPred.predicted_label) : null;
-  const confPct = primaryPred ? Math.round(primaryPred.confidence * 100) : 0;
-  const tier = primaryPred ? confidenceTier(primaryPred.confidence) : null;
-  const isSilentClip = result?.audio_diagnostics?.silence_pct >= 95;
+  const scorePct = primaryPred ? Math.round(primaryPred.confidence * 100) : 0;
+  const tier = primaryPred ? scoreTier(primaryPred.confidence) : null;
+  const activeDiagnostics = result?.audio_diagnostics || rejectedInfo?.diagnostics || null;
 
   const totalAudioSec = history.reduce((acc, h) => acc + (h.data?.audio_diagnostics?.raw_duration_s || 0), 0);
   const cryCount = history.length;
@@ -471,14 +504,30 @@ export default function App() {
             </div>
             <div>
               <h1>👋 {getGreeting()}</h1>
-              <p>Monitoring your baby&apos;s voice in real time.</p>
+              <p>{isRecording ? "Recording from microphone..." : "Analyze a baby cry recording or demo clip."}</p>
             </div>
           </div>
 
           <div className="header-right">
-            <span className={`monitor-pill ${health.status === "ok" ? "online" : "offline"}`}>
+            <span
+              className={`monitor-pill ${
+                isRecording
+                  ? "listening"
+                  : isAnalyzing
+                    ? "analyzing"
+                    : health.status === "offline"
+                      ? "offline"
+                      : "idle"
+              }`}
+            >
               <span className="pulse-dot" />
-              {health.status === "ok" ? "Monitoring Active" : "API Offline"}
+              {isRecording
+                ? "Listening"
+                : isAnalyzing
+                  ? "Analyzing..."
+                  : health.status === "offline"
+                    ? "API Offline"
+                    : "Not listening"}
             </span>
 
             <div className="bell-wrap">
@@ -499,12 +548,10 @@ export default function App() {
                 <div className="bell-popover">
                   <div className="popover-title">Recent Alerts</div>
                   {history.length === 0 ? (
-                    <div className="popover-empty">No cry detections yet in this session.</div>
+                    <div className="popover-empty">No predictions yet in this session.</div>
                   ) : (
                     history.slice(0, 4).map((item) => {
-                      const p = item.data.predictions?.predicted_label
-                        ? item.data.predictions
-                        : Object.values(item.data.predictions || {})[0];
+                      const p = getPrimaryPrediction(item.data, item.mode);
                       return (
                         <div key={item.id} className="popover-row">
                           <span>{p ? getMeta(p.predicted_label).title : "Analyzed"}</span>
@@ -552,9 +599,9 @@ export default function App() {
                   </span>
                   <h2>Real-Time Audio Analysis</h2>
                 </div>
-                <span className={`live-pill ${isRecording ? "recording" : ""}`}>
+                <span className={`live-pill ${isRecording ? "recording" : "idle"}`}>
                   <span className="live-dot" />
-                  {isRecording ? `${recordSeconds.toFixed(1)}s` : "Live"}
+                  {isRecording ? `Listening • ${recordSeconds.toFixed(1)}s` : isAnalyzing ? "Analyzing..." : "Not listening"}
                 </span>
               </div>
 
@@ -579,12 +626,12 @@ export default function App() {
                   <span className="listen-copy">
                     <strong>
                     {isAnalyzing
-                      ? "Listening & checking cry pattern..."
+                      ? "Analyzing audio..."
                       : isRecording
                         ? "Listening... Tap to Stop & Check"
                         : "Tap to Listen (Live Mic)"}
                   </strong>
-                  <small>Record 3–7 seconds of your baby&apos;s cry for an instant check.</small>
+                  <small>Record 3–7 seconds of audio to inspect model scores.</small>
                   </span>
                 </button>
 
@@ -643,36 +690,36 @@ export default function App() {
                   <path
                     d="M 24 96 A 52 52 0 1 1 116 96"
                     fill="none"
-                    stroke={primaryPred && !isSilentClip ? primaryMeta.color : "#22c55e"}
+                    stroke={rejectedInfo ? "#f59e0b" : primaryPred ? primaryMeta.color : "#cbd5e1"}
                     strokeWidth="10"
                     strokeLinecap="round"
                     strokeDasharray="215"
-                    strokeDashoffset={primaryPred ? Math.round(215 * (1 - primaryPred.confidence)) : 45}
+                    strokeDashoffset={primaryPred && !rejectedInfo ? Math.round(215 * (1 - primaryPred.confidence)) : 215}
                   />
                 </svg>
                 <div className="gauge-center">
                   <BabyFaceState
-                    state={!primaryPred || isSilentClip ? "calm" : primaryPred.predicted_label}
-                    color={primaryMeta?.color || "#22c55e"}
+                    state={rejectedInfo ? "rejected" : !primaryPred ? "idle" : primaryPred.predicted_label}
+                    color={primaryMeta?.color || "#64748b"}
                   />
                 </div>
               </div>
 
               <div className="state-headline">
-                {!primaryPred || isSilentClip ? (
-                  <>
-                    Baby is <span className="state-calm">Calm</span>
-                  </>
+                {rejectedInfo ? (
+                  <span className="state-rejected">Audio Rejected</span>
+                ) : !primaryPred ? (
+                  <span>No audio analyzed yet.</span>
                 ) : (
                   <span style={{ color: primaryMeta.color }}>{primaryMeta.title}</span>
                 )}
               </div>
               <p className="state-sub">
-                {!primaryPred
-                  ? "No crying detected right now."
-                  : isSilentClip
-                    ? "Mostly quiet audio detected — try recording closer."
-                    : `${tier?.text || "Match"} (${confPct}% confidence)`}
+                {rejectedInfo
+                  ? rejectedInfo.message
+                  : !primaryPred
+                    ? "Not listening — record, upload, or try a demo clip."
+                    : `${tier?.text || "Model score"} (${scorePct}% model score)`}
               </p>
             </section>
 
@@ -754,20 +801,31 @@ export default function App() {
 
               <div className="need-body">
                 <div className="need-left">
-                  <div className="need-icon-box" style={{ background: primaryMeta?.pillBg || "#ffedd5" }}>
-                    <BottleIcon color={primaryMeta?.color || "#f97316"} size={26} />
+                  <div
+                    className="need-icon-box"
+                    style={{ background: rejectedInfo ? "#fef3c7" : primaryMeta?.pillBg || "#ede9fe" }}
+                  >
+                    <BottleIcon color={rejectedInfo ? "#d97706" : primaryMeta?.color || "#7c5dfa"} size={26} />
                   </div>
                   <div>
                     <div className="need-title-line">
-                      <strong>{primaryMeta ? primaryMeta.title : "Ready to Analyze"}</strong>
-                      {tier && (
+                      <strong>
+                        {rejectedInfo
+                          ? "No usable audio detected"
+                          : primaryMeta
+                            ? primaryMeta.title
+                            : "No audio analyzed yet."}
+                      </strong>
+                      {tier && !rejectedInfo && (
                         <span className={`tier-pill ${tier.cls}`}>({tier.text})</span>
                       )}
                     </div>
                     <p className="need-desc">
-                      {primaryMeta
-                        ? primaryMeta.tip
-                        : "Record live audio or choose a sample cry clip to inspect predicted infant needs."}
+                      {rejectedInfo
+                        ? rejectedInfo.message
+                        : primaryMeta
+                          ? primaryMeta.tip
+                          : "Record live audio, upload a file, or choose a demo clip to inspect model scores."}
                     </p>
                   </div>
                 </div>
@@ -784,21 +842,28 @@ export default function App() {
                       strokeWidth="9"
                       strokeLinecap="round"
                       strokeDasharray={195}
-                      strokeDashoffset={195 - (195 * (primaryPred ? confPct : 0)) / 100}
+                      strokeDashoffset={195 - (195 * (primaryPred && !rejectedInfo ? scorePct : 0)) / 100}
                       transform="rotate(-90 40 40)"
                     />
                   </svg>
                   <div className="donut-text">
-                    <small>Confidence</small>
-                    <strong>{primaryPred ? `${confPct}%` : "--"}</strong>
+                    <small>Model score</small>
+                    <strong>{primaryPred && !rejectedInfo ? `${scorePct}%` : "--"}</strong>
                   </div>
                 </div>
               </div>
 
-              {result?.audio_diagnostics?.warnings?.length > 0 && (
+              {primaryPred && !rejectedInfo && (
+                <p className="medical-disclaimer">
+                  Experimental demo. Not for medical or caregiving decisions.
+                </p>
+              )}
+
+              {activeDiagnostics?.warnings?.length > 0 && (
                 <div className="diag-strip">
-                  Audio Note: {result.audio_diagnostics.warnings.join(", ").replaceAll("_", " ")} (
-                  {result.audio_diagnostics.raw_duration_s}s clip, {result.audio_diagnostics.silence_pct}% silence)
+                  Audio Note: {activeDiagnostics.warnings.join(", ").replaceAll("_", " ")} (
+                  {activeDiagnostics.raw_duration_s}s clip, {activeDiagnostics.silence_pct}% silence, RMS{" "}
+                  {activeDiagnostics.raw_rms})
                 </div>
               )}
             </section>
@@ -816,19 +881,19 @@ export default function App() {
                 <div className="status-row">
                   <span>Microphone (Audio)</span>
                   <span className={`stat-pill ${isRecording ? "green" : "blue"}`}>
-                    {isRecording ? "● Listening" : "● Ready"}
+                    {isRecording ? "● Listening" : "● Not listening"}
                   </span>
                 </div>
                 <div className="status-row">
                   <span>Cry Analyzer</span>
-                  <span className={`stat-pill ${health.status === "ok" ? "green" : "red"}`}>
-                    {health.status === "ok" ? "● Ready" : "● Offline"}
+                  <span className={`stat-pill ${health.status === "ok" ? "green" : health.status === "checking" ? "amber" : "red"}`}>
+                    {health.status === "ok" ? "● Ready" : health.status === "checking" ? "● Checking" : "● Offline"}
                   </span>
                 </div>
                 <div className="status-row">
                   <span>Connection</span>
-                  <span className={`stat-pill ${health.status === "ok" ? "green" : "amber"}`}>
-                    {health.status === "ok" ? "● Stable" : "● Checking"}
+                  <span className={`stat-pill ${health.status === "ok" ? "green" : health.status === "offline" ? "red" : "amber"}`}>
+                    {health.status === "ok" ? "● Stable" : health.status === "offline" ? "● Offline" : "● Checking"}
                   </span>
                 </div>
               </div>
@@ -851,16 +916,18 @@ export default function App() {
               ) : (
                 <div className="recent-list">
                   {history.slice(0, 4).map((item) => {
-                    const p = item.data.predictions?.predicted_label
-                      ? item.data.predictions
-                      : item.data.predictions?.["4class"] || Object.values(item.data.predictions || {})[0];
+                    const p = getPrimaryPrediction(item.data, item.mode);
                     const m = getMeta(p?.predicted_label || "hungry");
                     return (
                       <button
                         key={item.id}
                         type="button"
                         className="recent-row"
-                        onClick={() => setResult(item.data)}
+                        onClick={() => {
+                          setRejectedInfo(null);
+                          setErrorMsg("");
+                          setResult(item.data);
+                        }}
                       >
                         <span className="recent-left">
                           <span className="recent-dot" style={{ background: m.color }} />
@@ -899,16 +966,17 @@ export default function App() {
                 <span
                   className="cry-type-pill"
                   style={{
-                    background: primaryMeta?.pillBg || "#ede9fe",
-                    color: primaryMeta?.pillText || "#5b21b6",
+                    background: rejectedInfo ? "#fef3c7" : primaryMeta?.pillBg || "#ede9fe",
+                    color: rejectedInfo ? "#b45309" : primaryMeta?.pillText || "#5b21b6",
                   }}
                 >
-                  {primaryMeta ? primaryMeta.short : "Waiting for audio"}
+                  {rejectedInfo ? "No usable audio" : primaryMeta ? primaryMeta.short : "No audio analyzed yet"}
                 </span>
               </div>
 
-              {primaryPred ? (
+              {primaryPred && !rejectedInfo ? (
                 <div className="top-guesses-row">
+                  <span className="scores-label">Model scores:</span>
                   {Object.entries(primaryPred.probabilities)
                     .sort((a, b) => b[1] - a[1])
                     .slice(0, 3)
@@ -920,7 +988,9 @@ export default function App() {
                 </div>
               ) : (
                 <div className="guess-hint">
-                  Automatically checks for hunger, tiredness, discomfort, and burping.
+                  {rejectedInfo
+                    ? rejectedInfo.message
+                    : "Scores reflect acoustic model outputs across hunger, tiredness, discomfort, and burping."}
                 </div>
               )}
             </section>
@@ -953,7 +1023,7 @@ export default function App() {
                   <span className="metric-name">
                     <span className="m-icon violet">✨</span> Sound Clarity
                   </span>
-                  <strong>{formatClarity(result?.audio_diagnostics)}</strong>
+                  <strong>{formatClarity(activeDiagnostics)}</strong>
                 </div>
               </div>
             </section>
@@ -971,18 +1041,13 @@ export default function App() {
 
               <div className="timeline-bar">
                 {history.length === 0 ? (
-                  <>
-                    <div className="tl-seg calm" style={{ width: "45%" }} />
-                    <div className="tl-seg sleeping" style={{ width: "55%" }} />
-                  </>
+                  <div className="tl-seg empty" style={{ width: "100%" }} />
                 ) : (
                   history
                     .slice(0, 6)
                     .reverse()
                     .map((item) => {
-                      const p = item.data.predictions?.predicted_label
-                        ? item.data.predictions
-                        : Object.values(item.data.predictions || {})[0];
+                      const p = getPrimaryPrediction(item.data, item.mode);
                       const lbl = p?.predicted_label || "hungry";
                       const cls =
                         lbl === "hungry"
@@ -1018,7 +1083,7 @@ export default function App() {
           <div className="subpage-grid">
             <section className="bento-card">
               <div className="card-head">
-                <h2>Detailed Model Probabilities &amp; Demo Samples</h2>
+                <h2>Detailed Model Scores &amp; Demo Samples</h2>
                 <button
                   type="button"
                   className="primary-pill-btn"
@@ -1043,35 +1108,44 @@ export default function App() {
                 ))}
               </div>
 
-              {!result ? (
-                <div className="empty-mini">Run any recording or sample clip to inspect full per-class probabilities.</div>
-              ) : (
-                <div className="prob-cards-grid">
-                  {Object.entries(normalizedPreds).map(([tkey, pred]) => (
-                    <div key={tkey} className="prob-subcard">
-                      <div className="prob-subhead">
-                        <strong>{tkey.toUpperCase()}</strong>
-                        <small>{pred.model_name}</small>
-                      </div>
-                      {Object.entries(pred.probabilities)
-                        .sort((a, b) => b[1] - a[1])
-                        .map(([cname, prob]) => {
-                          const m = getMeta(cname);
-                          return (
-                            <div key={cname} className="bar-item">
-                              <div className="bar-labels">
-                                <span>{m.short}</span>
-                                <strong>{(prob * 100).toFixed(1)}%</strong>
-                              </div>
-                              <div className="bar-track">
-                                <div className="bar-fill" style={{ width: `${Math.max(2, prob * 100)}%`, background: m.color }} />
-                              </div>
-                            </div>
-                          );
-                        })}
-                    </div>
-                  ))}
+              {rejectedInfo ? (
+                <div className="empty-mini">{rejectedInfo.message}</div>
+              ) : !result ? (
+                <div className="empty-mini">
+                  No audio analyzed yet. Run any recording or sample clip to inspect per-class model scores.
                 </div>
+              ) : (
+                <>
+                  <p className="medical-disclaimer" style={{ marginBottom: "12px" }}>
+                    Experimental demo. Not for medical or caregiving decisions.
+                  </p>
+                  <div className="prob-cards-grid">
+                    {Object.entries(normalizedPreds).map(([tkey, pred]) => (
+                      <div key={tkey} className="prob-subcard">
+                        <div className="prob-subhead">
+                          <strong>{tkey.toUpperCase()} Model Scores</strong>
+                          <small>{pred.model_name}</small>
+                        </div>
+                        {Object.entries(pred.probabilities)
+                          .sort((a, b) => b[1] - a[1])
+                          .map(([cname, prob]) => {
+                            const m = getMeta(cname);
+                            return (
+                              <div key={cname} className="bar-item">
+                                <div className="bar-labels">
+                                  <span>{m.short}</span>
+                                  <strong>{(prob * 100).toFixed(1)}%</strong>
+                                </div>
+                                <div className="bar-track">
+                                  <div className="bar-fill" style={{ width: `${Math.max(2, prob * 100)}%`, background: m.color }} />
+                                </div>
+                              </div>
+                            );
+                          })}
+                      </div>
+                    ))}
+                  </div>
+                </>
               )}
             </section>
           </div>
@@ -1093,9 +1167,7 @@ export default function App() {
             ) : (
               <div className="history-table">
                 {history.map((item) => {
-                  const p = item.data.predictions?.predicted_label
-                    ? item.data.predictions
-                    : item.data.predictions?.["4class"] || Object.values(item.data.predictions || {})[0];
+                  const p = getPrimaryPrediction(item.data, item.mode);
                   const m = getMeta(p?.predicted_label || "hungry");
                   return (
                     <div key={item.id} className="history-row-card">
@@ -1107,7 +1179,7 @@ export default function App() {
                         </div>
                       </div>
                       <span className="tier-pill" style={{ background: m.pillBg, color: m.pillText }}>
-                        {m.title} ({Math.round((p?.confidence || 0) * 100)}%)
+                        {m.title} ({Math.round((p?.confidence || 0) * 100)}% model score)
                       </span>
                     </div>
                   );

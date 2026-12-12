@@ -12,11 +12,11 @@ import numpy as np
 import onnxruntime as ort
 from fastapi import FastAPI, File, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from src.config import ARTIFACTS_DIR, CLASSES_5, DATA_ROOT, PROJECT_ROOT, AudioConfig, ExperimentConfig
-from src.data.audio import condition_audio
+from src.data.audio import ConditionedAudio, condition_audio, validate_conditioned_audio
 from src.features.classical import extract_classical_features
 
 
@@ -207,14 +207,44 @@ def health() -> dict[str, Any]:
     }
 
 
+def _diagnostics_payload(cond: ConditionedAudio) -> dict[str, Any]:
+    """Serialize audio signal diagnostics consistently for accepted and rejected responses."""
+    return {
+        "raw_duration_s": round(cond.raw_duration_s, 3),
+        "active_duration_s": round(cond.active_duration_s, 3),
+        "raw_rms": round(cond.raw_rms, 5),
+        "silence_pct": round(cond.silence_pct, 2),
+        "clipped_samples": cond.clipped_samples,
+        "warnings": list(cond.warnings),
+    }
+
+
+def _select_demo_sample(class_dir: Path, cfg: AudioConfig) -> Path | None:
+    """Pick a representative WAV clip that passes usability validation when available."""
+    wavs = sorted(class_dir.glob("*.wav"))
+    if not wavs:
+        return None
+    fallback_usable: Path | None = None
+    for wav_path in wavs[:10]:
+        try:
+            cond = condition_audio(wav_path, cfg=cfg)
+        except Exception:
+            continue
+        is_usable, _ = validate_conditioned_audio(cond, cfg=cfg)
+        if not is_usable:
+            continue
+        if "low_volume" not in cond.warnings and "high_silence" not in cond.warnings:
+            return wav_path
+        if fallback_usable is None:
+            fallback_usable = wav_path
+    return fallback_usable or wavs[0]
+
+
 @app.post("/predict")
 async def predict(
     file: UploadFile = File(...),
     task: Literal["binary", "4class", "5class", "all"] = Query("4class"),
-) -> dict[str, Any]:
-    if not registry.classifiers:
-        raise HTTPException(status_code=503, detail="No trained models are loaded.")
-
+) -> Any:
     raw_bytes = await file.read()
     if not raw_bytes:
         raise HTTPException(status_code=400, detail="Uploaded file is empty.")
@@ -225,6 +255,25 @@ async def predict(
         cond = condition_audio(raw_bytes, cfg=registry.audio_cfg)
     except Exception as exc:
         raise HTTPException(status_code=400, detail=f"Could not decode audio: {exc}") from exc
+
+    diagnostics = _diagnostics_payload(cond)
+    is_usable, rejection_reasons = validate_conditioned_audio(cond, cfg=registry.audio_cfg)
+    if not is_usable:
+        return JSONResponse(
+            status_code=422,
+            content={
+                "status": "rejected",
+                "error_code": "unusable_audio",
+                "detail": "No usable audio detected. Try another recording.",
+                "reasons": list(rejection_reasons),
+                "filename": file.filename,
+                "audio_diagnostics": diagnostics,
+                "predictions": None,
+            },
+        )
+
+    if not registry.classifiers:
+        raise HTTPException(status_code=503, detail="No trained models are loaded.")
 
     requested_tasks = sorted(registry.classifiers.keys()) if task == "all" else [task]
     for t in requested_tasks:
@@ -241,15 +290,9 @@ async def predict(
         predictions[t] = registry.predict_task(t, feat_cache[fset])
 
     return {
+        "status": "ok",
         "filename": file.filename,
-        "audio_diagnostics": {
-            "raw_duration_s": round(cond.raw_duration_s, 3),
-            "active_duration_s": round(cond.active_duration_s, 3),
-            "raw_rms": round(cond.raw_rms, 5),
-            "silence_pct": round(cond.silence_pct, 2),
-            "clipped_samples": cond.clipped_samples,
-            "warnings": list(cond.warnings),
-        },
+        "audio_diagnostics": diagnostics,
         "predictions": predictions if task == "all" else predictions[task],
     }
 
@@ -261,9 +304,9 @@ def list_demo_samples() -> dict[str, Any]:
     for cname in CLASSES_5:
         cdir = DATA_ROOT / cname
         if cdir.is_dir():
-            first_wav = next(iter(sorted(cdir.glob("*.wav"))), None)
-            if first_wav is not None:
-                samples.append({"class_name": cname, "filename": first_wav.name})
+            sample_wav = _select_demo_sample(cdir, registry.audio_cfg)
+            if sample_wav is not None:
+                samples.append({"class_name": cname, "filename": sample_wav.name})
     return {"samples": samples}
 
 
@@ -273,10 +316,10 @@ def get_demo_sample(class_name: str) -> FileResponse:
     if class_name not in CLASSES_5:
         raise HTTPException(status_code=404, detail="Unknown sample class.")
     cdir = DATA_ROOT / class_name
-    first_wav = next(iter(sorted(cdir.glob("*.wav"))), None)
-    if first_wav is None:
+    sample_wav = _select_demo_sample(cdir, registry.audio_cfg)
+    if sample_wav is None:
         raise HTTPException(status_code=404, detail="Sample not found.")
-    return FileResponse(path=first_wav, media_type="audio/wav", filename=first_wav.name)
+    return FileResponse(path=sample_wav, media_type="audio/wav", filename=sample_wav.name)
 
 
 FRONTEND_DIST = PROJECT_ROOT / "frontend" / "dist"

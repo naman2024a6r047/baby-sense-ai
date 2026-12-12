@@ -181,6 +181,28 @@ def condition_audio(
     )
 
 
+def validate_conditioned_audio(
+    cond: ConditionedAudio,
+    cfg: AudioConfig | None = None,
+) -> tuple[bool, tuple[str, ...]]:
+    """Verify conditioned audio has enough usable signal level and duration before inference."""
+    audio_cfg = cfg or AudioConfig()
+    reasons: list[str] = []
+
+    if not np.isfinite(cond.raw_rms) or not np.isfinite(cond.silence_pct):
+        reasons.append("non_finite_signal")
+    if cond.raw_duration_s < audio_cfg.min_usable_duration_s:
+        reasons.append("audio_too_short")
+    if cond.raw_rms < audio_cfg.min_usable_rms:
+        reasons.append("low_volume")
+    if cond.silence_pct >= audio_cfg.max_usable_silence_pct:
+        reasons.append("mostly_silent")
+    if cond.active_duration_s < audio_cfg.min_usable_duration_s:
+        reasons.append("insufficient_active_audio")
+
+    return (len(reasons) == 0), tuple(reasons)
+
+
 def augment_waveform(
     waveform_16k: np.ndarray,
     sr: int,

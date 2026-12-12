@@ -42,7 +42,8 @@ export function SleepingBabyMoon() {
   );
 }
 
-export function BabyFaceState({ state = "calm", color = "#22c55e" }) {
+export function BabyFaceState({ state = "idle", color = "#22c55e" }) {
+  const isNeutral = state === "idle" || state === "rejected";
   const isCalm = state === "calm" || state === "other";
   return (
     <svg viewBox="0 0 64 64" fill="none" className="state-face-svg">
@@ -50,7 +51,13 @@ export function BabyFaceState({ state = "calm", color = "#22c55e" }) {
       <path d="M32 14c-3-4 1-8 5-6" stroke="#312e81" strokeWidth="2.4" strokeLinecap="round" />
       <circle cx="11" cy="34" r="3.5" fill="#ffffff" stroke="#312e81" strokeWidth="2.2" />
       <circle cx="53" cy="34" r="3.5" fill="#ffffff" stroke="#312e81" strokeWidth="2.2" />
-      {isCalm ? (
+      {isNeutral ? (
+        <>
+          <circle cx="25.5" cy="32" r="1.6" fill="#312e81" />
+          <circle cx="38.5" cy="32" r="1.6" fill="#312e81" />
+          <path d="M27 40.5h10" stroke="#475569" strokeWidth="2.2" strokeLinecap="round" />
+        </>
+      ) : isCalm ? (
         <>
           <path d="M23 32c1.2-1.8 3.6-1.8 4.8 0M36.2 32c1.2-1.8 3.6-1.8 4.8 0" stroke="#312e81" strokeWidth="2.2" strokeLinecap="round" />
           <path d="M27 40c2.6 2.8 7.4 2.8 10 0" stroke="#312e81" strokeWidth="2.2" strokeLinecap="round" />

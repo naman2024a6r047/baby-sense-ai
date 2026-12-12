@@ -242,6 +242,18 @@ button {
   background: #ef4444;
 }
 
+.monitor-pill.idle .pulse-dot {
+  background: #94a3b8;
+}
+
+.monitor-pill.analyzing .pulse-dot {
+  background: #f59e0b;
+}
+
+.monitor-pill.listening .pulse-dot {
+  background: var(--green);
+}
+
 .bell-wrap {
   position: relative;
 }
@@ -461,6 +473,15 @@ button {
   animation: pulseGlow 1.1s infinite;
 }
 
+.live-pill.idle {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.live-pill.idle .live-dot {
+  background: #94a3b8;
+}
+
 @keyframes pulseGlow {
   0%,
   100% {
@@ -622,6 +643,10 @@ button {
 
 .state-calm {
   color: #16a34a;
+}
+
+.state-rejected {
+  color: #b45309;
 }
 
 .state-sub {
@@ -814,6 +839,24 @@ button {
   border: 1px solid #fde68a;
   color: #92400e;
   font-size: 0.76rem;
+}
+
+.medical-disclaimer {
+  margin: 10px 0 0;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #475569;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.scores-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+  align-self: center;
 }
 
 /* SYSTEM STATUS & RECENT */
@@ -1052,6 +1095,10 @@ button {
 .tl-seg.sleeping,
 .leg-dot.sleeping {
   background: #60a5fa;
+}
+
+.tl-seg.empty {
+  background: #e2e8f0;
 }
 
 .timeline-times {

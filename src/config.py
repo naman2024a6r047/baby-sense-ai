@@ -44,6 +44,9 @@ class AudioConfig:
     max_duration_seconds: float = 7.5
     low_volume_rms_warn: float = 0.006
     high_silence_pct_warn: float = 70.0
+    min_usable_duration_s: float = 0.5
+    min_usable_rms: float = 0.002
+    max_usable_silence_pct: float = 98.0
 
 
 @dataclass(frozen=True)
